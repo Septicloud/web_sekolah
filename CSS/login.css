@@ -1,0 +1,354 @@
+/* === LOGIN & RESET PASSWORD STYLES (login.css) === */
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    position: relative;
+    /* GANTI: agar halaman bisa discroll bila konten lebih tinggi */
+    overflow: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Animation */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(245, 101, 101, 0.3) 0%, transparent 50%);
+    animation: gradient 15s ease infinite;
+    z-index: 0;
+    pointer-events: none; /* Jangan ganggu klik/scroll */
+}
+
+@keyframes gradient {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-50px, -50px); }
+}
+
+/* Container Utama */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    width: 90%;
+    /* GANTI: batas tinggi agar pada layar kecil tetap bisa scroll di dalam container */
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px) saturate(180%);
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.25),
+        0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tambahan: beri sedikit padding pada scrollbar agar tidak menutup konten */
+.container::-webkit-scrollbar { width: 8px; }
+.container::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 8px; }
+
+/* Jika isi terlalu pendek, jangan membuat container terlalu kecil */
+@media (min-height: 720px) {
+    .container { max-height: none; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Brand / Logo Section */
+.brand {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand img {
+    width: 140px; /* sedikit diperkecil supaya muat di mobile */
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.brand h1 {
+    color: #1a202c;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand p {
+    color: #718096;
+    font-size: 1rem;
+}
+
+/* Form Elements */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.field-row {
+    display: flex;
+    flex-direction: column;
+    position: relative; /* penting supaya .toggle-pass bisa absolute relatif ke sini */
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #2d3748;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #fff;
+    color: #2d3748;
+    font-family: inherit;
+    line-height: 1.2;
+}
+
+/* Beri ruang ekstra di kanan untuk tombol mata */
+input[type="password"] {
+    padding-right: 48px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    transform: translateY(-1px);
+}
+
+input::placeholder {
+    color: #a0aec0;
+}
+
+/* Tombol Submit */
+.btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Link Kembali */
+a.secondary {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+a.secondary:hover {
+    color: #5568d3;
+    text-decoration: underline;
+}
+
+/* Alert Error (dipakai di PHP: class alert-error) */
+.alert-error {
+    background: #fee2e2;
+    border-left: 4px solid #ef4444;
+    color: #b91c1c;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideDown 0.3s ease;
+}
+
+/* Notifikasi sukses (dipakai di PHP: class success-box) */
+.success-box {
+    background-color: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #065f46;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    animation: fadeIn 300ms ease-in;
+}
+
+/* Animasi */
+.fade-in {
+  animation: fadeIn 300ms ease-in;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Divider (Garis Pemisah) */
+hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 0.5rem 0;
+}
+
+/* Icon Toggle Password */
+/* PERBAIKAN: posisi relatif ke .field-row, vertical center lebih aman */
+.field-row .toggle-pass,
+.toggle-pass {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.08s;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-pass img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    pointer-events: none;
+}
+
+.toggle-pass:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.03);
+}
+
+/* Checkbox "Ingat Saya" */
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #4a5568;
+    cursor: pointer;
+}
+
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Responsif Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 2rem 1.5rem;
+        width: 95%;
+        max-height: calc(100vh - 40px);
+    }
+
+    .brand h1 {
+        font-size: 1.5rem;
+    }
+
+    .brand img {
+        width: 120px;
+    }
+
+    /* Kurangi jarak label-top agar tidak menumpuk */
+    .field-row label {
+        font-size: 0.88rem;
+    }
+
+    input[type="text"], input[type="password"] {
+        padding: 0.85rem 0.9rem;
+    }
+}
+
+/* Perbaikan kecil agar tombol dan link tidak pecah pada tampilan sempit */
+@media (max-width: 360px) {
+    .brand img { width: 100px; }
+    .brand h1 { font-size: 1.25rem; }
+    .btn { padding: 0.8rem; font-size: 0.95rem; }
+}
+
+body.login-page .login-container { background: var(--white); }
+body.login-page .brand img { width: 140px; height: auto; }
+body.login-page .brand h1 { font-size: 1.75rem; }
+body.login-page .field-row label { color: #2d3748; }
+body.login-page input[type="text"],
+body.login-page input[type="password"] { background: #fff; color: #2d3748; }
+
+/* Tombol utama login */
+body.login-page .btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 15px rgba(102,126,234,0.35) !important;
+}
+
+/* Toggle password position safety */
+body.login-page .password-group .toggle-pass,
+body.login-page .field-row .toggle-pass { right: 10px; top: 50%; transform: translateY(-50%); }
+
+/* Notifications */
+body.login-page .alert-box, body.login-page .success-box {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
