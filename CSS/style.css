@@ -1414,3 +1414,49 @@ body.login-page button[type="submit"] {
 
 
 body.login-page * { -webkit-font-smoothing: antialiased !important; -moz-osx-font-smoothing: grayscale !important; }
+
+/* ===== FIX LOGIN AGAR TIDAK MENABRAK BAWAH ===== */
+body.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* beri ruang bawah/atas */
+    box-sizing: border-box;
+}
+
+/* Card utama */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+/* Kurangi padding di layar kecil */
+@media (max-height: 700px) {
+    body.login-page {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+    .login-card {
+        padding: 25px 20px;
+    }
+}
+
+/* Kurangi ukuran logo jika tinggi layar kecil */
+@media (max-height: 650px) {
+    .login-card img.logo {
+        width: 90px !important;
+        margin-bottom: 15px !important;
+    }
+}
+
+/* Kurangi margin footer */
+.login-footer {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
