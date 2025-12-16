@@ -137,15 +137,24 @@ mysqli_stmt_close($stmt);
                                             '<?= htmlspecialchars(addslashes($pesan['ip_address'])) ?>',
                                             '<?= htmlspecialchars(addslashes($pesan['user_agent'])) ?>'
                                         )">Lihat</button>
+
+                                        <a
+                                            class="btn btn-sm btn-success"
+                                            href="mailto:<?= htmlspecialchars($pesan['email']) ?>?subject=Balasan%20dari%20Admin%20Sekolah&body=Halo%20<?= urlencode($pesan['nama']) ?>,%0D%0A%0D%0A">
+                                            Balas
+                                        </a>
                                         
                                         <?php if ($pesan['status'] == 'baru'): ?>
                                             <a href="update_pesan_status.php?id=<?= $pesan['id'] ?>" class="btn btn-sm btn-primary">Tandai Selesai</a>
                                         <?php endif; ?>
 
-                                        <form action="hapus_pesan.php" method="POST" style="display:inline" onsubmit="return confirm('Yakin ingin menghapus pesan ini?')">
-                                            <input type="hidden" name="id" value="<?= $pesan['id'] ?>">
-                                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                                        </form>
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="deletePesan(<?= $pesan['id'] ?>, '<?= htmlspecialchars(addslashes($pesan['nama'])) ?>')">
+                                            Hapus
+                                        </button>
+
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -169,7 +178,7 @@ mysqli_stmt_close($stmt);
             
             <div style="margin-top:10px">
                 <strong>User Agent:</strong>
-                <div id="modalUserAgent" style="font-size: 0.8em; color: #555; background: #f9f9f9; padding: 5px; border-radius: 4px; margin-top: 5px;"><?= htmlspecialchars($pesan['user_agent']) ?></div>
+                <div id="modalUserAgent" style="font-size: 0.8em; color: #555; background: #f9f9f9; padding: 5px; border-radius: 4px; margin-top: 5px;"></div>
             </div>
 
             <hr style="margin: 15px 0;">
@@ -184,12 +193,17 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
         const modal = document.getElementById('modal');
 
-        function closeModal(){ modal.style.display = 'none'; }
+        function closeModal() {
+            modal.style.display = 'none';
+        }
 
-        function openDetail(nama, email, waktu, pesan, ip, userAgent){
+        function openDetail(nama, email, waktu, pesan, ip, userAgent) {
             document.getElementById('modalNama').textContent = nama;
             document.getElementById('modalEmail').textContent = email;
             document.getElementById('modalWaktu').textContent = waktu;
@@ -199,7 +213,39 @@ mysqli_stmt_close($stmt);
             modal.style.display = 'flex';
         }
 
-        modal.addEventListener('click', (e)=>{ if (e.target === modal) closeModal(); });
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 🔥 Hapus Pesan dengan SweetAlert2
+        function deletePesan(id, nama) {
+            Swal.fire({
+                title: "Hapus Pesan?",
+                html: `Yakin ingin menghapus pesan dari <b>"${nama}"</b>?<br>Data yang sudah dihapus tidak dapat dikembalikan.`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Ya, Hapus!",
+                cancelButtonText: "Batal"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = 'hapus_pesan.php';
+
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'id';
+                    input.value = id;
+
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+
+                    form.submit();
+                }
+            });
+        }
     </script>
 </body>
 </html>

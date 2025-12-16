@@ -1,10 +1,14 @@
-/* === LOGIN & RESET PASSWORD STYLES === */
+/* === LOGIN & RESET PASSWORD STYLES (login.css) === */
 
 /* Reset & Base */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
 }
 
 body {
@@ -15,19 +19,25 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     position: relative;
-    overflow: hidden;
+    /* GANTI: agar halaman bisa discroll bila konten lebih tinggi */
+    overflow: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* Background Animation */
 body::before {
     content: '';
     position: absolute;
+    inset: 0;
     width: 200%;
     height: 200%;
-    background: 
+    background:
         radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(245, 101, 101, 0.3) 0%, transparent 50%);
     animation: gradient 15s ease infinite;
+    z-index: 0;
+    pointer-events: none; /* Jangan ganggu klik/scroll */
 }
 
 @keyframes gradient {
@@ -40,17 +50,30 @@ body::before {
     position: relative;
     z-index: 1;
     max-width: 460px;
-    width: 90%; /* Responsif di HP */
+    width: 90%;
+    /* GANTI: batas tinggi agar pada layar kecil tetap bisa scroll di dalam container */
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px) saturate(180%);
     padding: 3rem 2.5rem;
     border-radius: 24px;
-    box-shadow: 
+    box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.25),
         0 0 1px rgba(255, 255, 255, 0.5),
         inset 0 0 0 1px rgba(255, 255, 255, 0.3);
     animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tambahan: beri sedikit padding pada scrollbar agar tidak menutup konten */
+.container::-webkit-scrollbar { width: 8px; }
+.container::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 8px; }
+
+/* Jika isi terlalu pendek, jangan membuat container terlalu kecil */
+@media (min-height: 720px) {
+    .container { max-height: none; }
 }
 
 @keyframes slideUp {
@@ -65,7 +88,7 @@ body::before {
 }
 
 .brand img {
-    width: 180px;
+    width: 140px; /* sedikit diperkecil supaya muat di mobile */
     height: auto;
     object-fit: contain;
     margin-bottom: 1rem;
@@ -97,7 +120,7 @@ form {
 .field-row {
     display: flex;
     flex-direction: column;
-    position: relative;
+    position: relative; /* penting supaya .toggle-pass bisa absolute relatif ke sini */
 }
 
 label {
@@ -119,6 +142,12 @@ input[type="password"] {
     background: #fff;
     color: #2d3748;
     font-family: inherit;
+    line-height: 1.2;
+}
+
+/* Beri ruang ekstra di kanan untuk tombol mata */
+input[type="password"] {
+    padding-right: 48px;
 }
 
 input:focus {
@@ -170,7 +199,7 @@ a.secondary:hover {
     text-decoration: underline;
 }
 
-/* Alert Error */
+/* Alert Error (dipakai di PHP: class alert-error) */
 .alert-error {
     background: #fee2e2;
     border-left: 4px solid #ef4444;
@@ -185,6 +214,34 @@ a.secondary:hover {
     animation: slideDown 0.3s ease;
 }
 
+/* Notifikasi sukses (dipakai di PHP: class success-box) */
+.success-box {
+    background-color: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #065f46;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    animation: fadeIn 300ms ease-in;
+}
+
+/* Animasi */
+.fade-in {
+  animation: fadeIn 300ms ease-in;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Divider (Garis Pemisah) */
 hr {
     border: 0;
@@ -192,20 +249,35 @@ hr {
     margin: 0.5rem 0;
 }
 
-/* Icon Toggle Password (untuk halaman Login) */
+/* Icon Toggle Password */
+/* PERBAIKAN: posisi relatif ke .field-row, vertical center lebih aman */
+.field-row .toggle-pass,
 .toggle-pass {
     position: absolute;
-    top: 36px; /* Sesuaikan jika label berubah tinggi */
+    top: 50%;
     right: 10px;
+    transform: translateY(-50%);
     background: none;
     border: none;
     cursor: pointer;
-    opacity: 0.5;
-    transition: opacity 0.2s;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.08s;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+.toggle-pass img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    pointer-events: none;
+} 
 
 .toggle-pass:hover {
     opacity: 1;
+    transform: translateY(-50%) scale(1.03);
 }
 
 /* Checkbox "Ingat Saya" */
@@ -229,9 +301,120 @@ hr {
     .container {
         padding: 2rem 1.5rem;
         width: 95%;
+        max-height: calc(100vh - 40px);
     }
-    
+
     .brand h1 {
         font-size: 1.5rem;
     }
+
+    .brand img {
+        width: 120px;
+    }
+
+    /* Kurangi jarak label-top agar tidak menumpuk */
+    .field-row label {
+        font-size: 0.88rem;
+    }
+
+    input[type="text"], input[type="password"] {
+        padding: 0.85rem 0.9rem;
+    }
+}
+
+/* Perbaikan kecil agar tombol dan link tidak pecah pada tampilan sempit */
+@media (max-width: 360px) {
+    .brand img { width: 100px; }
+    .brand h1 { font-size: 1.25rem; }
+    .btn { padding: 0.8rem; font-size: 0.95rem; }
+}
+
+body.login-page .login-container { background: var(--white); }
+body.login-page .brand img { width: 140px; height: auto; }
+body.login-page .brand h1 { font-size: 1.75rem; }
+body.login-page .field-row label { color: #2d3748; }
+body.login-page input[type="text"],
+body.login-page input[type="password"] { background: #fff; color: #2d3748; }
+
+/* Tombol utama login */
+body.login-page .btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 15px rgba(102,126,234,0.35) !important;
+}
+
+/* Toggle password position safety */
+body.login-page .password-group .toggle-pass,
+body.login-page .field-row .toggle-pass { right: 10px; top: 50%; transform: translateY(-50%); }
+
+/* Notifications */
+body.login-page .alert-box, body.login-page .success-box {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+/* Layout khusus halaman login */
+body.login-page {
+    /* tetap pakai flex, tapi posisikan card di atas + beri jarak */
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    min-height: 100vh;
+    overflow-y: auto; /* biarkan halaman bisa discroll kalau konten tinggi */
+}
+
+/* Card login: jangan dibatasi max-height, biar ikut tinggi konten saja */
+body.login-page .login-container.container,
+body.login-page .login-container {
+    max-height: none;
+    overflow: visible;
+}
+
+/* Untuk layar sangat pendek, kurangi padding supaya tetap muat */
+@media (max-height: 650px) {
+    body.login-page {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    body.login-page .login-container.container {
+        padding: 2.2rem 1.8rem;
+    }
+}
+
+/* Perkecil sedikit logo pada layar pendek supaya tidak bikin card terlalu tinggi */
+@media (max-height: 650px) {
+    body.login-page .brand img {
+        width: 110px;
+        margin-bottom: 0.7rem;
+    }
+    body.login-page .brand h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ==========================
+   FIX SCROLL LOGIN PAGE
+   ========================== */
+
+/* Jangan pernah melebar secara horizontal */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Khusus halaman login */
+body.login-page {
+    /* boleh scroll vertikal kalau konten tinggi, tapi tidak horizontal */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Override background animasi di halaman login
+   supaya tidak 200% dan tidak bikin scroll panjang */
+body.login-page::before {
+    width: 100%;
+    height: 100%;
+    position: fixed;   /* tempel ke viewport, bukan ikut tinggi konten */
+    top: 0;
+    left: 0;
 }

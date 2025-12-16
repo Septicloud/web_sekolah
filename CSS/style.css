@@ -1,4 +1,6 @@
 /* === VARIABEL WARNA & DESAIN === */
+/* === FILE: CSS/style.css === */
+
 :root {
   --primary-color: #0e9455;
   --primary-dark: #0b7342;
@@ -234,9 +236,11 @@ body.admin-layout {
   margin-left: var(--sidebar-width);
   padding: 24px;
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  width: 100%;
+  width: calc(100% - var(--sidebar-width)); /* ← kunci */
   overflow-x: hidden;
+  box-sizing: border-box;
 }
+
 
 .topbar {
   display: flex;
@@ -364,22 +368,21 @@ body.admin-layout {
 /* === GRID LAYOUT === */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* 🔽 dulu 280px */
+  gap: 16px;
 }
 
 .photo-card,
 .teacher-card,
-.facility-card {
-  background: var(--white);
-  border-radius: 12px;
+.facility-card,
+.eskul-card,
+.video-card {
+  border-radius: 8px;
   overflow: hidden;
+  background: white;
   box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition);
-  border: 1px solid var(--border-light);
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+  width: 100%;
 }
 
 .photo-card:hover,
@@ -391,19 +394,20 @@ body.admin-layout {
 
 .photo-card img,
 .teacher-card img,
-.facility-card img {
+.facility-card img,
+.eskul-card img,
+.video-card img {
   width: 100%;
-  height: 220px;
+  height: 180px;     
   object-fit: cover;
 }
 
 .photo-card .body,
 .teacher-card .body,
-.facility-card .body {
-  padding: 18px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.facility-card .body,
+.eskul-card .body,
+.video-card .body {
+  padding: 14px;     
 }
 
 .photo-card h5,
@@ -1336,3 +1340,123 @@ a.secondary:hover {
 .items-center { align-items: center; }
 .justify-center { justify-content: center; }
 .justify-between { justify-content: space-between; }
+
+/* ============================
+   LOGIN-SPECIFIC OVERRIDES
+   Letakkan di paling bawah login.css
+   ============================ */
+
+body.login-page {
+  /* pastikan layout halaman login tidak terpengaruh rule admin */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* wrapper / container khusus login */
+body.login-page .login-container,
+body.login-page .container {
+  max-width: 480px;
+  width: 95%;
+  background: #ffffff !important;
+  padding: 28px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18) !important;
+  border: 1px solid rgba(0,0,0,0.04) !important;
+}
+
+/* brand */
+body.login-page .brand img {
+  width: 140px !important;
+  height: auto !important;
+}
+body.login-page .brand h1 { font-size: 1.6rem !important; }
+
+/* input / field */
+body.login-page input[type="text"],
+body.login-page input[type="password"] {
+  background: #fff !important;
+  color: #2d3748 !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+
+/* khusus tombol login: pastikan override statis */
+body.login-page .btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(102,126,234,0.28) !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* toggle eye posisi aman */
+body.login-page .password-group .toggle-pass,
+body.login-page .field-row .toggle-pass {
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* notifikasi */
+body.login-page .alert-box,
+body.login-page .success-box,
+body.login-page .alert-error,
+body.login-page .alert {
+  margin-bottom: 16px !important;
+  border-radius: 8px !important;
+}
+
+body.login-page .btn,
+body.login-page button[type="submit"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: #fff !important;
+}
+
+
+body.login-page * { -webkit-font-smoothing: antialiased !important; -moz-osx-font-smoothing: grayscale !important; }
+
+/* ===== FIX LOGIN AGAR TIDAK MENABRAK BAWAH ===== */
+body.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* beri ruang bawah/atas */
+    box-sizing: border-box;
+}
+
+/* Card utama */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+/* Kurangi padding di layar kecil */
+@media (max-height: 700px) {
+    body.login-page {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+    .login-card {
+        padding: 25px 20px;
+    }
+}
+
+/* Kurangi ukuran logo jika tinggi layar kecil */
+@media (max-height: 650px) {
+    .login-card img.logo {
+        width: 90px !important;
+        margin-bottom: 15px !important;
+    }
+}
+
+/* Kurangi margin footer */
+.login-footer {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}

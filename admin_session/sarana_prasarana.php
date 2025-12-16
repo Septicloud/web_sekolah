@@ -187,9 +187,10 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
+        <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
-
-
         // Modal Functions
         function openModal(modalId) {
             document.getElementById(modalId).classList.add('active');
@@ -215,27 +216,42 @@ mysqli_stmt_close($stmt);
             document.getElementById('edit_id').value = photo.id;
             document.getElementById('edit_nama').value = photo.nama_sarana;
             document.getElementById('edit_deskripsi').value = photo.deskripsi;
-            document.getElementById('edit_preview').src = 'uploads/sarana_prasarana' + photo.file_foto;
+
+            // perbaiki path
+            document.getElementById('edit_preview').src = 'uploads/sarana_prasarana/' + photo.file_foto;
+
             openModal('editModal');
         }
 
-        // Delete Photo Function
+        // 🔥 DELETE SARANA dengan SweetAlert2
         function deletePhoto(id, nama) {
-            if (confirm('Apakah Anda yakin ingin menghapus foto "' + nama + '"?\n\nTindakan ini tidak dapat dibatalkan!')) {
-                // Buat form untuk submit delete
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = 'delete_sarana.php';
-                
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'id';
-                input.value = id;
-                
-                form.appendChild(input);
-                document.body.appendChild(form);
-                form.submit();
-            }
+            Swal.fire({
+                title: "Hapus Sarana?",
+                html: `Yakin ingin menghapus sarana <b>"${nama}"</b>?<br>Data yang sudah dihapus tidak dapat dikembalikan.`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Ya, Hapus!",
+                cancelButtonText: "Batal"
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = 'delete_sarana.php';
+
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'id';
+                    input.value = id;
+
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+
+                    form.submit();
+                }
+            });
         }
 
         // Auto hide alert after 3 seconds
@@ -248,6 +264,7 @@ mysqli_stmt_close($stmt);
             }
         }, 3000);
     </script>
+
 
     <style>
         /* Alert Style */

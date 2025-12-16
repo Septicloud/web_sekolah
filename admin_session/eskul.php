@@ -1,3 +1,5 @@
+<!-- admin_session/eskul.php -->
+
 <?php
 session_start();
 if (!isset($_SESSION['username'])) {
@@ -23,6 +25,7 @@ mysqli_stmt_close($stmt);
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../assets/eskul.css">
 </head>
 <body>
 <?php include 'sidebar.php'; ?>
@@ -187,67 +190,83 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
-    <script>
+    <!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+<script>
+    // Modal Functions
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
 
-        // Modal Functions
-        function openModal(modalId) {
-            document.getElementById(modalId).classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
 
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Close modal when clicking outside
-        document.querySelectorAll('.modal-bg').forEach(modal => {
-            modal.addEventListener('click', function(e) {
-                if (e.target === this) {
-                    closeModal(this.id);
-                }
-            });
+    // Close modal when clicking outside
+    document.querySelectorAll('.modal-bg').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal(this.id);
+            }
         });
+    });
 
-        // Edit Photo Function
-        function editPhoto(photo) {
-            document.getElementById('edit_id').value = photo.id;
-            document.getElementById('edit_nama').value = photo.nama_eskul;
-            document.getElementById('edit_deskripsi').value = photo.deskripsi;
-            document.getElementById('edit_preview').src = '../uploads/eskul/' + photo.file_foto;
-            openModal('editModal');
-        }
+    // Edit Photo Function
+    function editPhoto(photo) {
+        document.getElementById('edit_id').value = photo.id;
+        document.getElementById('edit_nama').value = photo.nama_eskul;
+        document.getElementById('edit_deskripsi').value = photo.deskripsi;
+        document.getElementById('edit_preview').src = '../uploads/eskul/' + photo.file_foto;
+        openModal('editModal');
+    }
 
-        // Delete Photo Function
-        function deletePhoto(id, nama) {
-            if (confirm('Apakah Anda yakin ingin menghapus foto "' + nama + '"?\n\nTindakan ini tidak dapat dibatalkan!')) {
-                // Buat form untuk submit delete
+    // 🔥 NEW DELETE WITH SWEETALERT
+    function deletePhoto(id, nama) {
+
+        Swal.fire({
+            title: "Hapus Data?",
+            html: `Yakin ingin menghapus ekstrakurikuler <b>"${nama}"</b>?<br>Data yang sudah dihapus tidak dapat dikembalikan.`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Ya, Hapus!",
+            cancelButtonText: "Batal"
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                // Buat form dinamis
                 const form = document.createElement('form');
                 form.method = 'POST';
                 form.action = 'delete_eskul.php';
-                
+
                 const input = document.createElement('input');
                 input.type = 'hidden';
                 input.name = 'id';
                 input.value = id;
-                
+
                 form.appendChild(input);
                 document.body.appendChild(form);
+
                 form.submit();
             }
-        }
+        });
+    }
 
-        // Auto hide alert after 3 seconds
-        setTimeout(function() {
-            const alert = document.querySelector('.alert');
-            if (alert) {
-                alert.style.transition = 'opacity 0.5s';
-                alert.style.opacity = '0';
-                setTimeout(() => alert.remove(), 500);
-            }
-        }, 3000);
-    </script>
+    // Auto hide alert
+    setTimeout(function() {
+        const alert = document.querySelector('.alert');
+        if (alert) {
+            alert.style.transition = 'opacity 0.5s';
+            alert.style.opacity = '0';
+            setTimeout(() => alert.remove(), 500);
+        }
+    }, 3000);
+</script>
+
 
     <style>
         /* Alert Style */

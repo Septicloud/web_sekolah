@@ -187,8 +187,11 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
-    <script>
+    
+        <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script>
 
         // Modal Functions
         function openModal(modalId) {
@@ -215,30 +218,42 @@ mysqli_stmt_close($stmt);
             document.getElementById('edit_id').value = photo.id;
             document.getElementById('edit_nama').value = photo.nama_foto;
             document.getElementById('edit_deskripsi').value = photo.deskripsi;
-            document.getElementById('edit_preview').src = 'uploads/galeri/' + photo.file_foto;
+            document.getElementById('edit_preview').src = '../uploads/galeri/' + photo.file_foto;
             openModal('editModal');
         }
 
-        // Delete Photo Function
+        // 🔥 DELETE FOTO dengan SweetAlert2
         function deletePhoto(id, nama) {
-            if (confirm('Apakah Anda yakin ingin menghapus foto "' + nama + '"?\n\nTindakan ini tidak dapat dibatalkan!')) {
-                // Buat form untuk submit delete
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = 'delete_foto.php';
-                
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'id';
-                input.value = id;
-                
-                form.appendChild(input);
-                document.body.appendChild(form);
-                form.submit();
-            }
+            Swal.fire({
+                title: "Hapus Foto?",
+                html: `Yakin ingin menghapus foto <b>"${nama}"</b>?<br>Data yang sudah dihapus tidak dapat dikembalikan.`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Ya, Hapus!",
+                cancelButtonText: "Batal"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Buat form dinamis untuk submit POST
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = 'delete_foto.php';
+
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'id';
+                    input.value = id;
+
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+
+                    form.submit();
+                }
+            });
         }
 
-        // Auto hide alert after 3 seconds
+        // Auto hide default alert
         setTimeout(function() {
             const alert = document.querySelector('.alert');
             if (alert) {
@@ -247,7 +262,9 @@ mysqli_stmt_close($stmt);
                 setTimeout(() => alert.remove(), 500);
             }
         }, 3000);
+
     </script>
+
 
     <style>
         /* Alert Style */

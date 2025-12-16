@@ -71,7 +71,7 @@ mysqli_stmt_close($stmt);
         <!-- Tombol Tambah -->
         <div style="margin-bottom: 24px;">
             <button class="btn btn-success" onclick="openModal('addModal')">
-                <i class="fas fa-plus"></i> Tambah Pendidik Baru
+                <i class="fas fa-plus"></i> Tambah Data Pendidik Baru
             </button>
         </div>
 
@@ -201,9 +201,10 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
+        <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
-
-
         // Modal Functions
         function openModal(modalId) {
             document.getElementById(modalId).classList.add('active');
@@ -230,27 +231,41 @@ mysqli_stmt_close($stmt);
             document.getElementById('edit_nama').value = pendidik.nama;
             document.getElementById('edit_jabatan').value = pendidik.jabatan;
             document.getElementById('edit_deskripsi').value = pendidik.deskripsi || '';
-            document.getElementById('edit_preview').src = 'uploads/' + pendidik.foto;
+
+            // perbaiki path foto (ikut yang di kartu: ../uploads/pendidik/)
+            document.getElementById('edit_preview').src = '../uploads/pendidik/' + pendidik.foto;
+
             openModal('editModal');
         }
 
-        // Delete Pendidik Function
+        // 🔥 Delete Pendidik dengan SweetAlert2
         function deletePendidik(id, nama) {
-            if (confirm('Apakah Anda yakin ingin menghapus data pendidik "' + nama + '"?\n\nTindakan ini tidak dapat dibatalkan!')) {
-                // Buat form untuk submit delete
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = 'deleted_pendidik.php';
-                
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'id';
-                input.value = id;
-                
-                form.appendChild(input);
-                document.body.appendChild(form);
-                form.submit();
-            }
+            Swal.fire({
+                title: "Hapus Data Pendidik?",
+                html: `Yakin ingin menghapus data pendidik <b>"${nama}"</b>?<br>Data yang sudah dihapus tidak dapat dikembalikan.`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Ya, Hapus!",
+                cancelButtonText: "Batal"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = 'deleted_pendidik.php';
+
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'id';
+                    input.value = id;
+
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+
+                    form.submit();
+                }
+            });
         }
 
         // Auto hide alert after 3 seconds
@@ -263,6 +278,7 @@ mysqli_stmt_close($stmt);
             }
         }, 3000);
     </script>
+
 
     <style>
         /* Alert Style */

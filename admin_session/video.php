@@ -116,7 +116,7 @@ function json_attr_encode($arr) {
         <!-- Tombol Tambah -->
         <div style="margin-bottom: 24px;">
             <button class="btn btn-success" onclick="openModal('addModal')">
-                <i class="fas fa-plus"></i> Tambah Item Baru
+                <i class="fas fa-plus"></i> Tambah Video Baru
             </button>
         </div>
 
@@ -265,8 +265,13 @@ function json_attr_encode($arr) {
         </div>
     </div>
 
+        <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
+        // ========================
         // Modal Functions
+        // ========================
         function openModal(modalId) {
             document.getElementById(modalId).classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -277,83 +282,103 @@ function json_attr_encode($arr) {
             document.body.style.overflow = 'auto';
         }
 
-        // Close modal when clicking outside
         document.querySelectorAll('.modal-bg').forEach(modal => {
-            modal.addEventListener('click', function(e) {
-                if (e.target === this) {
-                    closeModal(this.id);
-                }
+            modal.addEventListener('click', e => {
+                if (e.target === modal) closeModal(modal.id);
             });
         });
 
-        // When user clicks Edit button -> read data-video and populate form
+        // ========================
+        // Edit Video
+        // ========================
         function handleEditBtn(btn) {
-            const data = btn.getAttribute('data-video');
-            if (!data) return;
-            try {
-                const video = JSON.parse(data);
-                document.getElementById('edit_id').value = video.id || '';
-                document.getElementById('edit_judul').value = video.judul || '';
-                document.getElementById('edit_deskripsi').value = video.deskripsi || '';
-                document.getElementById('edit_youtube_url').value = video.youtube_url || '';
-                // preview: use file_foto if exists else youtube thumbnail path (server side generated)
-                let previewSrc = 'https://via.placeholder.com/600x300?text=Preview';
-                if (video.file_foto && video.file_foto.trim() !== '') {
-                    previewSrc = 'uploads/' + video.file_foto;
-                } else if (video.youtube_url && video.youtube_url.trim() !== '') {
-                    // try to generate youtube thumbnail client-side (basic)
-                    const ytId = (function(url){
-                        if(!url) return '';
-                        // simple regex
-                        const m = url.match(/(?:youtube\.com\/watch\?v=|youtube\.com\/.*[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
-                        return m ? m[1] : '';
-                    })(video.youtube_url);
-                    if (ytId) previewSrc = 'https://img.youtube.com/vi/' + ytId + '/maxresdefault.jpg';
-                }
-                document.getElementById('edit_preview').src = previewSrc;
-                openModal('editModal');
-            } catch (e) {
-                console.error('Invalid video data', e);
-                alert('Gagal membuka editor. Silakan coba lagi.');
+            const raw = btn.getAttribute('data-video');
+            if (!raw) return;
+
+            let video = {};
+            try { video = JSON.parse(raw); }
+            catch (e) {
+                console.error("Data video tidak valid", e);
+                Swal.fire("Gagal", "Data video tidak bisa dibaca", "error");
+                return;
             }
+
+            document.getElementById("edit_id").value = video.id || "";
+            document.getElementById("edit_judul").value = video.judul || "";
+            document.getElementById("edit_deskripsi").value = video.deskripsi || "";
+            document.getElementById("edit_youtube_url").value = video.youtube_url || "";
+
+            let previewSrc = "https://via.placeholder.com/600x300?text=Preview";
+
+            if (video.file_foto) {
+                previewSrc = "uploads/" + video.file_foto;
+            } else if (video.youtube_url) {
+                const match = video.youtube_url.match(/(?:v=|\/)([A-Za-z0-9_-]{11})/);
+                if (match) previewSrc = "https://img.youtube.com/vi/" + match[1] + "/maxresdefault.jpg";
+            }
+
+            document.getElementById("edit_preview").src = previewSrc;
+
+            openModal('editModal');
         }
 
-        // Delete button handler (uses data attributes)
+        // ========================
+        // Delete Video (SweetAlert2)
+        // ========================
         function handleDeleteBtn(btn) {
-            const id = btn.getAttribute('data-id');
-            const title = btn.getAttribute('data-title') || '';
-            if (!id) return;
-            if (confirm('Apakah Anda yakin ingin menghapus item "' + title + '"?\n\nTindakan ini tidak dapat dibatalkan!')) {
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = 'video-delete.php';
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'id';
-                input.value = id;
-                form.appendChild(input);
-                document.body.appendChild(form);
-                form.submit();
-            }
+            const id = btn.getAttribute("data-id");
+            const title = btn.getAttribute("data-title") || "";
+
+            Swal.fire({
+                title: "Hapus Video?",
+                html: `Yakin ingin menghapus item <b>"${title}"</b>?<br>Data yang sudah dihapus tidak dapat dikembalikan.`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Ya, Hapus!",
+                cancelButtonText: "Batal"
+            }).then(result => {
+                if (result.isConfirmed) {
+
+                    const form = document.createElement("form");
+                    form.method = "POST";
+                    form.action = "video-delete.php";
+
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = "id";
+                    input.value = id;
+
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+
+                    form.submit();
+                }
+            });
         }
 
-        // Simple preview open (example: buka halaman publik atau modal preview — disesuaikan)
+        // ========================
+        // Preview Video (Open Public Page)
+        // ========================
         function openPreview(id) {
-            // contoh: buka halaman publik item
             if (!id) return;
-            window.open('../video.php?id=' + encodeURIComponent(id), '_blank');
+            window.open("../video.php?id=" + encodeURIComponent(id), "_blank");
         }
 
-        // Auto hide alert after 3 seconds (jika ada)
-        setTimeout(function() {
-            const alert = document.querySelector('.alert');
+        // ========================
+        // Auto-hide alert
+        // ========================
+        setTimeout(function () {
+            const alert = document.querySelector(".alert");
             if (alert) {
-                alert.style.transition = 'opacity 0.5s';
-                alert.style.opacity = '0';
+                alert.style.transition = "0.5s";
+                alert.style.opacity = "0";
                 setTimeout(() => alert.remove(), 500);
             }
         }, 3000);
     </script>
+
 
     <style>
         /* Alert Style */

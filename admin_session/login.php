@@ -9,6 +9,7 @@ if (isset($_SESSION['username'])) {
 }
 
 $error_message = '';
+$success_message = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = mysqli_real_escape_string($koneksi, trim($_POST['username']));
@@ -21,47 +22,47 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $result = mysqli_stmt_get_result($stmt);
 
     if ($row = mysqli_fetch_assoc($result)) {
-        // --- LOGIKA SMART LOGIN ---
-        
-        // Skenario 1: Password di database SUDAH di-hash (Aman)
-        if (password_verify($password, $row['password'])) {
-            $_SESSION['username'] = $row['username'];
-            // $_SESSION['user_id'] = $row['id']; // Aktifkan jika tabel user punya kolom id
-            
-            echo "<script>
-                    alert('Login Berhasil!');
-                    window.location.href = 'index.php';
-                  </script>";
-            exit;
-        }
-        // Skenario 2: Password di database MASIH teks biasa (Misal: "123")
-        // Fitur ini akan mengizinkan login DAN otomatis mengamankan password di database
-        elseif ($row['password'] === $password) {
-            $_SESSION['username'] = $row['username'];
-            
-            // Auto-Fix: Update password di database menjadi hash agar aman untuk login berikutnya
-            $new_hash = password_hash($password, PASSWORD_DEFAULT);
-            
-            // Kita update berdasarkan username karena mungkin Anda belum punya kolom ID yang konsisten
-            $update_stmt = mysqli_prepare($koneksi, "UPDATE user SET password = ? WHERE username = ?");
-            mysqli_stmt_bind_param($update_stmt, "ss", $new_hash, $username);
-            mysqli_stmt_execute($update_stmt);
-            
-            echo "<script>
-                    alert('Login Berhasil! Password Anda telah diamankan otomatis.');
-                    window.location.href = 'index.php';
-                  </script>";
-            exit;
-        } 
-        else {
-            $error_message = 'Password salah!';
+        $stored = $row['password'];
+
+        // Periksa apakah nilai di DB tampak seperti hash
+        $info = password_get_info($stored);
+        $is_hashed = ($info['algo'] !== 0);
+
+        if ($is_hashed) {
+            if (password_verify($password, $stored)) {
+                if (password_needs_rehash($stored, PASSWORD_DEFAULT)) {
+                    $new_hash = password_hash($password, PASSWORD_DEFAULT);
+                    $update_stmt = mysqli_prepare($koneksi, "UPDATE user SET password = ? WHERE username = ?");
+                    mysqli_stmt_bind_param($update_stmt, "ss", $new_hash, $username);
+                    mysqli_stmt_execute($update_stmt);
+                    mysqli_stmt_close($update_stmt);
+                }
+                $_SESSION['username'] = $row['username'];
+                $success_message = 'Login Berhasil! Mengalihkan...';
+            } else {
+                $error_message = 'Password salah!';
+            }
+        } else {
+            if ($stored === $password) {
+                $new_hash = password_hash($password, PASSWORD_DEFAULT);
+                $update_stmt = mysqli_prepare($koneksi, "UPDATE user SET password = ? WHERE username = ?");
+                mysqli_stmt_bind_param($update_stmt, "ss", $new_hash, $username);
+                mysqli_stmt_execute($update_stmt);
+                mysqli_stmt_close($update_stmt);
+
+                $_SESSION['username'] = $row['username'];
+                $success_message = 'Login Berhasil! Password Anda telah diamankan otomatis. Mengalihkan...';
+            } else {
+                $error_message = 'Password salah!';
+            }
         }
     } else {
         $error_message = 'Username tidak ditemukan!';
     }
+
+    mysqli_stmt_close($stmt);
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -69,52 +70,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Login Admin - SLB Roza</title>
   
+  <!-- PENTING: muat style global terlebih dahulu, lalu khusus halaman terakhir -->
+  <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../CSS/login.css"> 
+
+  <!-- gaya kecil lokal (tetap aman) -->
   <style>
-    /* Perbaikan kecil untuk layout input group */
-    .password-group {
-        position: relative;
-        width: 100%;
-    }
-    .toggle-pass {
-        position: absolute;
-        right: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        display: flex;
-        align-items: center;
-    }
-    .toggle-pass img {
-        width: 20px; 
-        height: 20px; 
-        opacity: 0.6;
-        transition: opacity 0.2s;
-    }
-    .toggle-pass:hover img {
-        opacity: 1;
-    }
-    /* Style Alert Error */
-    .alert-box {
-        background-color: #fee2e2;
-        border: 1px solid #ef4444;
-        color: #b91c1c;
-        padding: 12px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        font-size: 0.9rem;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
+    .password-group { position: relative; width: 100%; }
+    .alert-box { background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+    .success-box { background-color: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+    .fade-in { animation: fadeIn 300ms ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body>
+<body class="login-page">
 
-  <div class="container">
+  <div class="login-container container">
     <div class="brand">
       <img src="../assets/img/logosekolah.png" alt="Logo SLB Roza" onerror="this.style.display='none'">
       <h1 id="loginTitle">Panel Admin</h1>
@@ -122,8 +93,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     </div>
 
     <?php if ($error_message): ?>
-      <div class="alert-box">
+      <div class="alert-box fade-in">
         <span>⚠️</span> <?php echo $error_message; ?>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($success_message): ?>
+      <div class="success-box fade-in" id="successBox">
+        <span>✅</span> <?php echo $success_message; ?>
       </div>
     <?php endif; ?>
 
@@ -152,7 +129,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
               autocomplete="current-password" 
               required 
               placeholder="Masukkan password"
-              style="padding-right: 45px;" 
             />
             <button type="button" class="toggle-pass" id="toggleBtn" title="Lihat Password">
               <img src="../assets/img/icons/visible.png" id="passIcon" alt="👁️">
@@ -179,24 +155,34 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   </div>
 
   <script>
-    // LOGIKA TOMBOL MATA (SHOW/HIDE PASSWORD)
+    // SHOW/HIDE PASSWORD (tanpa console output)
     const toggleBtn = document.getElementById('toggleBtn');
     const passwordInput = document.getElementById('password');
     const icon = document.getElementById('passIcon');
 
-    toggleBtn.addEventListener('click', function() {
-      // Cek tipe saat ini
-      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-      passwordInput.setAttribute('type', type);
-      
-      // Ganti Icon (Pastikan file gambar ada di folder ../assets/img/icons/)
-      // Jika tidak ada gambar, teks alt akan muncul, tapi fungsi tetap jalan.
-      if (type === 'text') {
-          icon.src = '../assets/img/icons/hide.png';
-      } else {
-          icon.src = '../assets/img/icons/visible.png';
+    if (toggleBtn && passwordInput) {
+      toggleBtn.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        if (type === 'text') {
+            icon.src = '../assets/img/icons/hide.png';
+            toggleBtn.setAttribute('title','Sembunyikan password');
+        } else {
+            icon.src = '../assets/img/icons/visible.png';
+            toggleBtn.setAttribute('title','Lihat password');
+        }
+      });
+    }
+
+    // Redirect halus setelah pesan sukses muncul
+    (function(){
+      const successBox = document.getElementById('successBox');
+      if (successBox) {
+        setTimeout(function(){
+          window.location.href = 'index.php';
+        }, 1200);
       }
-    });
+    })();
   </script>
 
 </body>
