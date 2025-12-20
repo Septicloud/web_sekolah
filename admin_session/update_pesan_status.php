@@ -1,3 +1,5 @@
+<!-- update_pesan_status.php -->
+
 <?php
 session_start();
 include 'koneksi.php';
@@ -15,10 +17,21 @@ if (!isset($_GET['id'])) {
 
 $id = mysqli_real_escape_string($koneksi, $_GET['id']);
 
+// Get message detail
+$query = "SELECT * FROM kontak WHERE id='$id'";
+$result = mysqli_query($koneksi, $query);
+
+if (mysqli_num_rows($result) == 0) {
+    header("Location: kontak.php");
+    exit;
+}
+
+$pesan = mysqli_fetch_assoc($result);
+
 // Handle form submission (update status & reply)
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $status = mysqli_real_escape_string($koneksi, $_POST['status']);
-    $balasan = mysqli_real_escape_string($koneksi, trim($_POST['balasan']));
+    $balasan = trim($_POST['balasan']);
     
     if (in_array($status, ['baru', 'dibaca', 'dibalas'])) {
         $update_date = $status == 'dibaca' ? ", tanggal_dibaca=NOW()" : "";
@@ -29,31 +42,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 WHERE id='$id'";
         
         if (mysqli_query($koneksi, $sql)) {
-            // If there's a reply, you can store it or send email here
-            if (!empty($balasan) && $status == 'dibalas') {
-                // You can add email sending logic here
-                // mail($email, "Balasan dari SLB Roza", $balasan);
+            if ($status == 'dibalas' && $balasan !== '') {
+                $subject = "Balasan dari Admin Sekolah";
+                $body = "Halo {$pesan['nama']},\n\n{$balasan}\n\nSalam,\nAdmin SLB Roza";
+                $headers = "MIME-Version: 1.0\r\n";
+                $headers .= "Content-type: text/plain; charset=UTF-8\r\n";
+                $headers .= "From: Admin SLB Roza <no-reply@slbroza.local>\r\n";
+                $headers .= "Reply-To: Admin SLB Roza <no-reply@slbroza.local>\r\n";
+
+                if (!mail($pesan['email'], $subject, $body, $headers)) {
+                    $error = "Status berhasil diperbarui, tetapi balasan gagal dikirim via email.";
+                } else {
+                    $success = "Status pesan berhasil diperbarui dan balasan terkirim!";
+                }
+            } else {
+                $success = "Status pesan berhasil diperbarui!";
             }
             
-            $success = "Status pesan berhasil diperbarui!";
         } else {
             $error = "Gagal memperbarui status.";
         }
     }
 }
 
-// Mark as read when opening detail page
-mysqli_query($koneksi, "UPDATE kontak SET status='dibaca', tanggal_dibaca=NOW() WHERE id='$id' AND status='baru'");
-
-// Get message detail
-$query = "SELECT * FROM kontak WHERE id='$id'";
-$result = mysqli_query($koneksi, $query);
-
-if (mysqli_num_rows($result) == 0) {
-    header("Location: kontak.php");
-    exit;
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    // Mark as read when opening detail page
+    mysqli_query($koneksi, "UPDATE kontak SET status='dibaca', tanggal_dibaca=NOW() WHERE id='$id' AND status='baru'");
 }
 
+$result = mysqli_query($koneksi,$query);
 $pesan = mysqli_fetch_assoc($result);
 ?>
 
@@ -65,8 +82,9 @@ $pesan = mysqli_fetch_assoc($result);
     <title>Detail Pesan - SLB Roza</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
+
 <body>
     <!-- Sidebar -->
   <?php include 'sidebar.php'; ?>

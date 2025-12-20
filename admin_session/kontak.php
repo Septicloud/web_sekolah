@@ -1,3 +1,5 @@
+<!-- kontak.php -->
+
 <?php
 include 'koneksi.php';
 session_start();
@@ -23,7 +25,7 @@ mysqli_stmt_close($stmt);
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
     <style>
-        /* Tambahkan ini untuk styling status badge */
+        
         .status-badge {
             padding: 4px 10px;
             border-radius: 15px;
@@ -50,7 +52,7 @@ mysqli_stmt_close($stmt);
             padding: 12px 15px;
             border: 1px solid #ddd;
             text-align: left;
-            white-space: nowrap; /* Agar tabel tidak terlalu berantakan */
+            white-space: nowrap; 
         }
         th {
             background-color: #f4f4f4;
@@ -63,7 +65,7 @@ mysqli_stmt_close($stmt);
             font-size: 0.875rem;
             margin-right: 5px;
         }
-        /* Style untuk modal detail */
+        
         .modal-detail-grid {
             display: grid;
             grid-template-columns: 120px 1fr;
@@ -77,8 +79,8 @@ mysqli_stmt_close($stmt);
             padding: 10px; 
             border-left: 3px solid #ccc; 
             margin-top: 5px; 
-            white-space: pre-wrap; /* Jaga format pesan */
-            word-wrap: break-word; /* Agar pesan panjang tidak merusak modal */
+            white-space: pre-wrap; 
+            word-wrap: break-word; 
         }
     </style>
 </head>
@@ -140,7 +142,7 @@ mysqli_stmt_close($stmt);
 
                                         <a
                                             class="btn btn-sm btn-success"
-                                            href="mailto:<?= htmlspecialchars($pesan['email']) ?>?subject=Balasan%20dari%20Admin%20Sekolah&body=Halo%20<?= urlencode($pesan['nama']) ?>,%0D%0A%0D%0A">
+                                            href="update_pesan_status.php?id=<?= $pesan['id'] ?>">
                                             Balas
                                         </a>
                                         
