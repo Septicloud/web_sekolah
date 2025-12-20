@@ -8,6 +8,18 @@ if (!isset($_SESSION['username'])) {
     exit;
 }
 
+function formatWhatsAppNumber(string $number): string
+{
+    $digits = preg_replace('/\D+/', '', $number);
+    if ($digits === '') {
+        return '';
+    }
+    if (str_starts_with($digits, '0')) {
+        return '62' . substr($digits, 1);
+    }
+    return $digits;
+}
+
 // Ambil semua data pesan baru, urutkan dari yang terbaru
 $stmt = mysqli_prepare($koneksi, "SELECT id, nama, no_hp, pesan, status, tanggal_kirim, tanggal_dibaca, ip_address, user_agent FROM kontak ORDER BY tanggal_kirim DESC");
 mysqli_stmt_execute($stmt);
@@ -117,6 +129,11 @@ mysqli_stmt_close($stmt);
                             </tr>
                         <?php else: ?>
                             <?php foreach($pesan_masuk as $index => $pesan): ?>
+                                <?php
+                                    $waNumber = formatWhatsAppNumber($pesan['no_hp']);
+                                    $waMessage = urlencode("Halo {$pesan['nama']}, terima kasih sudah menghubungi kami.");
+                                    $waLink = $waNumber ? "https://wa.me/{$waNumber}?text={$waMessage}" : '';
+                                ?>
                                 <tr>
                                     <td><?= $index + 1 ?></td>
                                     <td><?= htmlspecialchars($pesan['nama']) ?></td>
@@ -140,11 +157,19 @@ mysqli_stmt_close($stmt);
                                             '<?= htmlspecialchars(addslashes($pesan['user_agent'])) ?>'
                                         )">Lihat</button>
 
-                                        <a
-                                            class="btn btn-sm btn-success"
-                                            href="update_pesan_status.php?id=<?= $pesan['id'] ?>">
-                                            Balas
-                                        </a>
+                                       <?php if ($waLink): ?>
+                                            <a
+                                                class="btn btn-sm btn-success"
+                                                href="<?= $waLink ?>"
+                                                target="_blank"
+                                                rel="noopener">
+                                                Balas WA
+                                            </a>
+                                        <?php else: ?>
+                                            <span class="btn btn-sm btn-secondary" style="pointer-events: none; opacity: 0.7;">
+                                                Balas WA
+                                            </span>
+                                        <?php endif; ?>
                                         
                                         <?php if ($pesan['status'] == 'baru'): ?>
                                             <a href="update_pesan_status.php?id=<?= $pesan['id'] ?>" class="btn btn-sm btn-primary">Tandai Selesai</a>

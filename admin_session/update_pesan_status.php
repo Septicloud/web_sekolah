@@ -9,6 +9,18 @@ if (!isset($_SESSION['username'])) {
     exit;
 }
 
+function formatWhatsAppNumber(string $number): string
+{
+    $digits = preg_replace('/\D+/', '', $number);
+    if ($digits === '') {
+        return '';
+    }
+    if (str_starts_with($digits, '0')) {
+        return '62' . substr($digits, 1);
+    }
+    return $digits;
+}
+
 // Get message ID
 if (!isset($_GET['id'])) {
     header("Location: kontak.php");
@@ -31,7 +43,6 @@ $pesan = mysqli_fetch_assoc($result);
 // Handle form submission (update status & reply)
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $status = mysqli_real_escape_string($koneksi, $_POST['status']);
-    $balasan = trim($_POST['balasan']);
     
     if (in_array($status, ['baru', 'dibaca', 'dibalas'])) {
         $update_date = $status == 'dibaca' ? ", tanggal_dibaca=NOW()" : "";
@@ -42,11 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 WHERE id='$id'";
         
         if (mysqli_query($koneksi, $sql)) {
-            if ($status == 'dibalas' && $balasan !== '') {
-                $success = "Status pesan berhasil diperbarui. Silakan hubungi pengirim melalui nomor HP.";
-            } else {
-                $success = "Status pesan berhasil diperbarui!";
-            }
+            $success = "Status pesan berhasil diperbarui!";
             
         } else {
             $error = "Gagal memperbarui status.";
@@ -61,6 +68,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $result = mysqli_query($koneksi,$query);
 $pesan = mysqli_fetch_assoc($result);
+
+$waNumber = formatWhatsAppNumber($pesan['no_hp'] ?? '');
+$waMessage = urlencode("Halo {$pesan['nama']}, terima kasih sudah menghubungi kami.");
+$waLink = $waNumber ? "https://wa.me/{$waNumber}?text={$waMessage}" : '';
 ?>
 
 <!DOCTYPE html>
@@ -72,6 +83,30 @@ $pesan = mysqli_fetch_assoc($result);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
+    <style>
+        .message-contact {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.35rem;
+            color: var(--gray);
+        }
+        .message-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+            border: none;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+            color: #fff;
+        }
+    </style>
 </head>
 
 <body>
@@ -121,12 +156,23 @@ $pesan = mysqli_fetch_assoc($result);
                             <div class="sender-name">
                                 <?php echo htmlspecialchars($pesan['nama']); ?>
                             </div>
-                            <div class="sender-email">
+                            <div class="message-contact">
                                 <i class="fas fa-phone"></i>
                                 <a href="tel:<?php echo htmlspecialchars($pesan['no_hp']); ?>">
-                                    <?php echo htmlspecialchars($pesan['email']); ?>
+                                    <?php echo htmlspecialchars($pesan['no_hp']); ?>
                                 </a>
                             </div>
+                            <?php if ($waLink): ?>
+                                <div style="margin-top: 0.5rem;">
+                                    <a
+                                        href="<?php echo $waLink; ?>"
+                                        class="btn btn-success"
+                                        target="_blank"
+                                        rel="noopener">
+                                        <i class="fab fa-whatsapp"></i> Balas via WhatsApp
+                                    </a>
+                                </div>
+                            <?php endif; ?>
                             <div class="message-meta">
                                 <div class="meta-item">
                                     <i class="fas fa-calendar"></i>
@@ -159,16 +205,6 @@ $pesan = mysqli_fetch_assoc($result);
 
                     <div class="message-info">
                         <div class="info-row">
-                            <span class="info-label">IP Address:</span>
-                            <span class="info-value"><?php echo htmlspecialchars($pesan['ip_address'] ?? 'N/A'); ?></span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">User Agent:</span>
-                            <span class="info-value" style="word-break: break-all;">
-                                <?php echo htmlspecialchars(substr($pesan['user_agent'] ?? 'N/A', 0, 50)); ?>...
-                            </span>
-                        </div>
-                        <div class="info-row">
                             <span class="info-label">Tanggal Diterima:</span>
                             <span class="info-value">
                                 <?php echo date('d F Y, H:i:s', strtotime($pesan['tanggal_kirim'])); ?>
@@ -188,19 +224,6 @@ $pesan = mysqli_fetch_assoc($result);
                                 <option value="dibaca" <?php echo $pesan['status'] == 'dibaca' ? 'selected' : ''; ?>>Dibaca</option>
                                 <option value="dibalas" <?php echo $pesan['status'] == 'dibalas' ? 'selected' : ''; ?>>Dibalas</option>
                             </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="balasan">Balasan (Opsional)</label>
-                            <textarea 
-                                name="balasan" 
-                                id="balasan" 
-                                class="form-textarea" 
-                                placeholder="catatan balasan Anda di sini...."
-                            ></textarea>
-                            <small style="color: var(--gray); font-size: 0.875rem;">
-                                * Jika status diubah ke "Dibalas", Anda dapat menuliskan catatan balasan di sini.
-                            </small>
                         </div>
 
                         <div class="form-actions">
@@ -254,24 +277,7 @@ $pesan = mysqli_fetch_assoc($result);
             formChanged = false;
         });
 
-        // Character counter for textarea
-        const textarea = document.getElementById('balasan');
-        const counter = document.createElement('div');
-        counter.style.cssText = 'text-align: right; font-size: 0.875rem; color: var(--gray); margin-top: 0.5rem;';
-        textarea.parentNode.insertBefore(counter, textarea.nextSibling);
-
-        textarea.addEventListener('input', function() {
-            const length = this.value.length;
-            counter.textContent = `${length} karakter`;
-        });
-
-        // Status change warning
         const statusSelect = document.getElementById('status');
-        statusSelect.addEventListener('change', function() {
-            if (this.value === 'dibalas') {
-                alert('Pastikan Anda telah menulis balasan sebelum menyimpan dengan status "Dibalas".');
-            }
-        });
     </script>
 </body>
 </html>
