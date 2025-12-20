@@ -418,3 +418,22 @@ body.login-page::before {
     top: 0;
     left: 0;
 }
+
+.flash-alert {
+    animation: fadeIn 300ms ease-in;
+}
+
+.flash-alert.flash-out {
+    animation: fadeOut 500ms ease-in forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
