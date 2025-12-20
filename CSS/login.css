@@ -214,21 +214,6 @@ a.secondary:hover {
     animation: slideDown 0.3s ease;
 }
 
-/* Notifikasi sukses (dipakai di PHP: class success-box) */
-.success-box {
-    background-color: #ecfdf5;
-    border: 1px solid #10b981;
-    color: #065f46;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-    display:flex;
-    align-items:center;
-    gap: 8px;
-    animation: fadeIn 300ms ease-in;
-}
-
 /* Animasi */
 .fade-in {
   animation: fadeIn 300ms ease-in;
@@ -348,7 +333,7 @@ body.login-page .password-group .toggle-pass,
 body.login-page .field-row .toggle-pass { right: 10px; top: 50%; transform: translateY(-50%); }
 
 /* Notifications */
-body.login-page .alert-box, body.login-page .success-box {
+body.login-page .alert-box {
   margin-bottom: 16px;
   border-radius: 8px;
 }
@@ -417,23 +402,4 @@ body.login-page::before {
     position: fixed;   /* tempel ke viewport, bukan ikut tinggi konten */
     top: 0;
     left: 0;
-}
-
-.flash-alert {
-    animation: fadeIn 300ms ease-in;
-}
-
-.flash-alert.flash-out {
-    animation: fadeOut 500ms ease-in forwards;
-}
-
-@keyframes fadeOut {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
 }

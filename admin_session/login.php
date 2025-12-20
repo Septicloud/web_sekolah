@@ -68,6 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Set session + amankan session id
                 $_SESSION['username'] = $row['username'];
+                $_SESSION['login_success'] = true;
                 session_regenerate_id(true);
                 session_write_close();
 
@@ -164,8 +165,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       &copy; <?php echo date('Y'); ?> SLB Roza
     </div>
   </div>
-
+  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
+    <?php if (isset($_GET['logout']) && $_GET['logout'] === '1'): ?>
+      Swal.fire({
+        icon: 'success',
+        title: 'Logout berhasil',
+        text: 'Anda telah keluar dari akun.',
+        confirmButtonColor: '#667eea'
+      });
+    <?php endif; ?>
+
     const toggleBtn = document.getElementById('toggleBtn');
     const passwordInput = document.getElementById('password');
     const icon = document.getElementById('passIcon');
@@ -184,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       });
     }
   
-</script>
+  </script>
 
 </body>
 </html>

@@ -11,10 +11,8 @@ if (ini_get("session.use_cookies")) {
     );
 }
 
-// 3. Akhiri sesi
 session_destroy();
 
-// 4. Arahkan pengguna kembali ke halaman login atau halaman utama
-header("Location: login.php");
+header("Location: login.php?logout=1");
 exit;
 ?>

@@ -60,8 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     // Upload file
     if (move_uploaded_file($file_tmp, $target_file)) {
-        // Resize image jika terlalu besar (opsional)
-        // resizeImage($target_file, $target_file, 1200, 1200);
         
         // Simpan ke database
         $stmt = mysqli_prepare($koneksi, "INSERT INTO sarana_prasarana (nama_sarana, deskripsi, file_foto) VALUES (?, ?, ?)");
@@ -87,53 +85,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     exit;
 }
 
-// Fungsi resize image (opsional)
-function resizeImage($source, $destination, $max_width, $max_height) {
-    list($width, $height, $type) = getimagesize($source);
-    
-    if ($width <= $max_width && $height <= $max_height) {
-        return true; // Tidak perlu resize
-    }
-    
-    $ratio = min($max_width / $width, $max_height / $height);
-    $new_width = round($width * $ratio);
-    $new_height = round($height * $ratio);
-    
-    $new_image = imagecreatetruecolor($new_width, $new_height);
-    
-    switch ($type) {
-        case IMAGETYPE_JPEG:
-            $source_image = imagecreatefromjpeg($source);
-            break;
-        case IMAGETYPE_PNG:
-            $source_image = imagecreatefrompng($source);
-            imagealphablending($new_image, false);
-            imagesavealpha($new_image, true);
-            break;
-        case IMAGETYPE_GIF:
-            $source_image = imagecreatefromgif($source);
-            break;
-        default:
-            return false;
-    }
-    
-    imagecopyresampled($new_image, $source_image, 0, 0, 0, 0, $new_width, $new_height, $width, $height);
-    
-    switch ($type) {
-        case IMAGETYPE_JPEG:
-            imagejpeg($new_image, $destination, 90);
-            break;
-        case IMAGETYPE_PNG:
-            imagepng($new_image, $destination, 9);
-            break;
-        case IMAGETYPE_GIF:
-            imagegif($new_image, $destination);
-            break;
-    }
-    
-    imagedestroy($source_image);
-    imagedestroy($new_image);
-    
-    return true;
-}
 ?>

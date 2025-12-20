@@ -48,7 +48,7 @@ mysqli_stmt_close($stmt);
             background-color: #ffebee;
             color: #d32f2f;
         }
-        .status-selesai {
+        .status-dibalas {
             background-color: #e8f5e9;
             color: #388e3c;
         }
@@ -106,6 +106,12 @@ mysqli_stmt_close($stmt);
                 <p style="color:#6b7280">Kelola pesan yang dikirim oleh pengunjung.</p>
             </div>
         </div>
+
+        <?php if (isset($_GET['deleted']) && $_GET['deleted'] === '1'): ?>
+            <div class="alert alert-success">
+                Pesan berhasil dihapus.
+            </div>
+        <?php endif; ?>
 
         <section class="card">
             <h3>Daftar Pesan</h3>

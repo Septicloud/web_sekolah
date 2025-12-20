@@ -14,30 +14,6 @@ $result = mysqli_stmt_get_result($stmt);
 $videos = $result ? mysqli_fetch_all($result, MYSQLI_ASSOC) : [];
 mysqli_stmt_close($stmt);
 
-// Function to convert YouTube URL to embed format (robust)
-function getYouTubeEmbedUrl($url) {
-    if (!$url) return '';
-    // Try several patterns and parse_url fallback
-    $patterns = [
-        '/(?:youtube\.com\/watch\?v=|youtube\.com\/.*[?&]v=)([A-Za-z0-9_-]{11})/i',
-        '/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/i',
-        '/youtu\.be\/([A-Za-z0-9_-]{11})/i'
-    ];
-    foreach ($patterns as $p) {
-        if (preg_match($p, $url, $m)) return "https://www.youtube.com/embed/{$m[1]}";
-    }
-    // fallback: try to parse query param v
-    $u = parse_url($url);
-    if (!empty($u['query'])) {
-        parse_str($u['query'], $q);
-        if (!empty($q['v'])) {
-            $id = substr($q['v'], 0, 11);
-            return "https://www.youtube.com/embed/{$id}";
-        }
-    }
-    return '';
-}
-
 function getYouTubeThumbnail($url) {
     if (!$url) return '';
     $patterns = [

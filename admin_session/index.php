@@ -7,6 +7,9 @@ if (!isset($_SESSION['username'])) {
   exit;
 }
 
+$loginSuccess = !empty($_SESSION['login_success']);
+unset($_SESSION['login_success']);
+
 // ambil total foto & video
 $qFoto = mysqli_query($koneksi, "SELECT COUNT(*) AS total_foto FROM photos");
 $total_foto = mysqli_fetch_assoc($qFoto)['total_foto'];
@@ -159,13 +162,17 @@ $total_eskul = mysqli_fetch_assoc($qEskul)['total_eskul'];
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.querySelector('.overlay');
-      sidebar.classList.toggle('active');
-      overlay.classList.toggle('active');
-    }
+
+    <?php if ($loginSuccess): ?>
+      Swal.fire({
+        icon: 'success',
+        title: 'Login berhasil',
+        text: 'Selamat datang kembali!',
+        confirmButtonColor: '#0d6efd'
+      });
+    <?php endif; ?>
 
     // Tampilkan menu toggle hanya di mobile
     window.addEventListener('resize', function() {
