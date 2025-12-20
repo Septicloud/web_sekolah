@@ -43,18 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         if (mysqli_query($koneksi, $sql)) {
             if ($status == 'dibalas' && $balasan !== '') {
-                $subject = "Balasan dari Admin Sekolah";
-                $body = "Halo {$pesan['nama']},\n\n{$balasan}\n\nSalam,\nAdmin SLB Roza";
-                $headers = "MIME-Version: 1.0\r\n";
-                $headers .= "Content-type: text/plain; charset=UTF-8\r\n";
-                $headers .= "From: Admin SLB Roza <no-reply@slbroza.local>\r\n";
-                $headers .= "Reply-To: Admin SLB Roza <no-reply@slbroza.local>\r\n";
-
-                if (!mail($pesan['email'], $subject, $body, $headers)) {
-                    $error = "Status berhasil diperbarui, tetapi balasan gagal dikirim via email.";
-                } else {
-                    $success = "Status pesan berhasil diperbarui dan balasan terkirim!";
-                }
+                $success = "Status pesan berhasil diperbarui. Silakan hubungi pengirim melalui nomor HP.";
             } else {
                 $success = "Status pesan berhasil diperbarui!";
             }
@@ -133,8 +122,8 @@ $pesan = mysqli_fetch_assoc($result);
                                 <?php echo htmlspecialchars($pesan['nama']); ?>
                             </div>
                             <div class="sender-email">
-                                <i class="fas fa-envelope"></i>
-                                <a href="mailto:<?php echo htmlspecialchars($pesan['email']); ?>">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:<?php echo htmlspecialchars($pesan['no_hp']); ?>">
                                     <?php echo htmlspecialchars($pesan['email']); ?>
                                 </a>
                             </div>
@@ -207,10 +196,10 @@ $pesan = mysqli_fetch_assoc($result);
                                 name="balasan" 
                                 id="balasan" 
                                 class="form-textarea" 
-                                placeholder="Tulis balasan Anda di sini... (akan dikirim via email)"
+                                placeholder="catatan balasan Anda di sini...."
                             ></textarea>
                             <small style="color: var(--gray); font-size: 0.875rem;">
-                                * Jika status diubah ke "Dibalas", Anda dapat menuliskan balasan di sini.
+                                * Jika status diubah ke "Dibalas", Anda dapat menuliskan catatan balasan di sini.
                             </small>
                         </div>
 

@@ -6,22 +6,22 @@ $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $nama = mysqli_real_escape_string($koneksi, trim($_POST['nama']));
-    $email = mysqli_real_escape_string($koneksi, trim($_POST['email']));
+    $no_hp = mysqli_real_escape_string($koneksi, trim($_POST['no_hp']));
     $pesan = mysqli_real_escape_string($koneksi, trim($_POST['pesan']));
     
     // Validasi
-    if (empty($nama) || empty($email) || empty($pesan)) {
+    if (empty($nama) || empty($no_hp) || empty($pesan)) {
         $error = 'Semua field harus diisi!';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = 'Format email tidak valid!';
+    } elseif (!preg_match('/^\+?[0-9\s.\-]{8,20}$/', $no_hp)) {
+        $error = 'Format nomor HP tidak valid!';
     } else {
         // Get IP address and user agent
         $ip_address = $_SERVER['REMOTE_ADDR'];
         $user_agent = mysqli_real_escape_string($koneksi, $_SERVER['HTTP_USER_AGENT']);
         
         // Insert to database
-        $sql = "INSERT INTO kontak (nama, email, pesan, ip_address, user_agent, status) 
-                VALUES ('$nama', '$email', '$pesan', '$ip_address', '$user_agent', 'baru')";
+        $sql = "INSERT INTO kontak (nama, no_hp, pesan, ip_address, user_agent, status) 
+                VALUES ('$nama', '$no_hp', '$pesan', '$ip_address', '$user_agent', 'baru')";
         
         if (mysqli_query($koneksi, $sql)) {
             $success = 'Terima kasih! Pesan Anda telah berhasil dikirim. Kami akan segera menghubungi Anda.';
@@ -147,14 +147,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email <span>*</span></label>
+                        <label for="no_hp">Nomor HP <span>*</span></label>
                         <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
+                            type="tel" 
+                            id="no_hp" 
+                            name="no_hp" 
                             class="form-control" 
-                            placeholder="contoh@email.com"
-                            value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>"
+                            placeholder="contoh: 0812-3456-7890"
+                            inputmode="tel"
+                            pattern="^[0-9+\\s.-]{8,20}$"
+                            value="<?php echo isset($_POST['no_hp']) ? htmlspecialchars($_POST['no_hp']) : ''; ?>"
                             required>
                     </div>
 

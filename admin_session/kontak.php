@@ -9,7 +9,7 @@ if (!isset($_SESSION['username'])) {
 }
 
 // Ambil semua data pesan baru, urutkan dari yang terbaru
-$stmt = mysqli_prepare($koneksi, "SELECT id, nama, email, pesan, status, tanggal_kirim, tanggal_dibaca, ip_address, user_agent FROM kontak ORDER BY tanggal_kirim DESC");
+$stmt = mysqli_prepare($koneksi, "SELECT id, nama, no_hp, pesan, status, tanggal_kirim, tanggal_dibaca, ip_address, user_agent FROM kontak ORDER BY tanggal_kirim DESC");
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $pesan_masuk = mysqli_fetch_all($result, MYSQLI_ASSOC);
@@ -103,7 +103,7 @@ mysqli_stmt_close($stmt);
                         <tr>
                             <th>No.</th>
                             <th>Nama</th>
-                            <th>Email</th>
+                            <th>Nomor HP</th>
                             <th>Status</th>
                             <th>Tanggal Kirim</th>
                             <th>Tanggal Dibaca</th>
@@ -120,7 +120,7 @@ mysqli_stmt_close($stmt);
                                 <tr>
                                     <td><?= $index + 1 ?></td>
                                     <td><?= htmlspecialchars($pesan['nama']) ?></td>
-                                    <td><?= htmlspecialchars($pesan['email']) ?></td>
+                                    <td><?= htmlspecialchars($pesan['no_hp']) ?></td>
                                     <td>
                                         <span class="status-badge status-<?= htmlspecialchars($pesan['status']) ?>">
                                             <?= ucfirst(htmlspecialchars($pesan['status'])) ?>
@@ -133,7 +133,7 @@ mysqli_stmt_close($stmt);
                                     <td>
                                         <button class="btn btn-sm" onclick="openDetail(
                                             '<?= htmlspecialchars(addslashes($pesan['nama'])) ?>',
-                                            '<?= htmlspecialchars(addslashes($pesan['email'])) ?>',
+                                            '<?= htmlspecialchars(addslashes($pesan['no_hp'])) ?>',
                                             '<?= date('d M Y, H:i', strtotime($pesan['tanggal_kirim'])) ?>',
                                             '<?= htmlspecialchars(addslashes($pesan['pesan'])) ?>',
                                             '<?= htmlspecialchars(addslashes($pesan['ip_address'])) ?>',
@@ -173,7 +173,7 @@ mysqli_stmt_close($stmt);
             
             <div class="modal-detail-grid">
                 <strong>Nama:</strong> <span id="modalNama"></span>
-                <strong>Email:</strong> <span id="modalEmail"></span>
+                <strong>Nomor HP:</strong> <span id="modalNoHp"></span>
                 <strong>Dikirim:</strong> <span id="modalWaktu"></span>
                 <strong>IP Address:</strong> <span id="modalIp"></span>
             </div>
@@ -205,9 +205,9 @@ mysqli_stmt_close($stmt);
             modal.style.display = 'none';
         }
 
-        function openDetail(nama, email, waktu, pesan, ip, userAgent) {
+        function openDetail(nama, noHp, waktu, pesan, ip, userAgent) {
             document.getElementById('modalNama').textContent = nama;
-            document.getElementById('modalEmail').textContent = email;
+            document.getElementById('modalNoHp').textContent = noHp;
             document.getElementById('modalWaktu').textContent = waktu;
             document.getElementById('modalPesanIsi').textContent = pesan;
             document.getElementById('modalIp').textContent = ip;

@@ -82,7 +82,7 @@ INSERT INTO `galeri_video` (`id`, `judul`, `deskripsi`, `youtube_url`, `created_
 CREATE TABLE `kontak` (
   `id` int(11) NOT NULL,
   `nama` varchar(100) NOT NULL,
-  `email` varchar(100) NOT NULL,
+  `no_hp` varchar(20) NOT NULL,
   `pesan` text NOT NULL,
   `status` enum('baru','dibaca','dibalas') DEFAULT 'baru',
   `tanggal_kirim` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -95,11 +95,11 @@ CREATE TABLE `kontak` (
 -- Dumping data untuk tabel `kontak`
 --
 
-INSERT INTO `kontak` (`id`, `nama`, `email`, `pesan`, `status`, `tanggal_kirim`, `tanggal_dibaca`, `ip_address`, `user_agent`) VALUES
-(1, 'Mirza', 'septiawanhadi38@gmail.com', 'test', 'dibaca', '2025-11-13 04:31:52', '2025-11-14 01:09:29', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'),
-(2, 'daniel', 'danielhs8@upi.edu', 'cape euy', 'dibalas', '2025-11-14 01:10:18', '2025-11-14 01:10:25', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'),
-(3, 'daniel', 'danielhs8@upi.edu', 'cape euy', 'dibaca', '2025-11-14 01:11:55', '2025-11-14 01:45:54', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'),
-(4, 'mirza', 'mirzaary6@gmail.com', 'halo', 'dibaca', '2025-11-14 03:56:45', '2025-11-15 07:31:46', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36');
+INSERT INTO `kontak` (`id`, `nama`, `no_hp`, `pesan`, `status`, `tanggal_kirim`, `tanggal_dibaca`, `ip_address`, `user_agent`) VALUES
+(1, 'Mirza', '081234567890', 'test', 'dibaca', '2025-11-13 04:31:52', '2025-11-14 01:09:29', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'),
+(2, 'daniel', '081245678901', 'cape euy', 'dibalas', '2025-11-14 01:10:18', '2025-11-14 01:10:25', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'),
+(3, 'daniel', '082112345678', 'cape euy', 'dibaca', '2025-11-14 01:11:55', '2025-11-14 01:45:54', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'),
+(4, 'mirza', '081298765432', 'halo', 'dibaca', '2025-11-14 03:56:45', '2025-11-15 07:31:46', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36');
 
 -- --------------------------------------------------------
 

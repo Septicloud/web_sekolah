@@ -12,11 +12,10 @@ $error_message = '';
 $success_message = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username = mysqli_real_escape_string($koneksi, trim($_POST['username']));
-    $password = $_POST['password'];
+    $username = trim($_POST['username']);
+    $password = trim($_POST['password']);
 
-    // Cek username
-    $stmt = mysqli_prepare($koneksi, "SELECT * FROM user WHERE username = ?");
+    $stmt = mysqli_prepare($koneksi, "SELECT username, password FROM `user` WHERE username = ? LIMIT 1");
     mysqli_stmt_bind_param($stmt, "s", $username);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
@@ -24,28 +23,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($row = mysqli_fetch_assoc($result)) {
         $stored = $row['password'];
 
-        // Periksa apakah nilai di DB tampak seperti hash
         $info = password_get_info($stored);
         $is_hashed = ($info['algo'] !== 0);
 
         if ($is_hashed) {
             if (password_verify($password, $stored)) {
-                if (password_needs_rehash($stored, PASSWORD_DEFAULT)) {
-                    $new_hash = password_hash($password, PASSWORD_DEFAULT);
-                    $update_stmt = mysqli_prepare($koneksi, "UPDATE user SET password = ? WHERE username = ?");
-                    mysqli_stmt_bind_param($update_stmt, "ss", $new_hash, $username);
-                    mysqli_stmt_execute($update_stmt);
-                    mysqli_stmt_close($update_stmt);
-                }
                 $_SESSION['username'] = $row['username'];
                 $success_message = 'Login Berhasil! Mengalihkan...';
             } else {
                 $error_message = 'Password salah!';
             }
         } else {
-            if ($stored === $password) {
+            if (trim($stored) === $password) {
                 $new_hash = password_hash($password, PASSWORD_DEFAULT);
-                $update_stmt = mysqli_prepare($koneksi, "UPDATE user SET password = ? WHERE username = ?");
+                $update_stmt = mysqli_prepare($koneksi, "UPDATE `user` SET password = ? WHERE username = ?");
                 mysqli_stmt_bind_param($update_stmt, "ss", $new_hash, $username);
                 mysqli_stmt_execute($update_stmt);
                 mysqli_stmt_close($update_stmt);
@@ -62,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     mysqli_stmt_close($stmt);
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="id">
