@@ -1,11 +1,13 @@
 <?php
 include 'koneksi.php';
 session_start();
+include 'csrf.php';
 
 $error = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    csrf_require();
     $username = mysqli_real_escape_string($koneksi, trim($_POST['username']));
     $email = mysqli_real_escape_string($koneksi, trim($_POST['email']));
     $new_password = $_POST['new_password'];
@@ -75,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
             <div class="field-row">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" required placeholder="Masukkan username Anda" value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">

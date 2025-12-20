@@ -6,8 +6,10 @@ if (!isset($_SESSION['username'])) {
 }
 
 include 'koneksi.php';
+include 'csrf.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id'])) {
+    csrf_require();
     $id = intval($_POST['id']);
     
     // Ambil data pendidik dari database

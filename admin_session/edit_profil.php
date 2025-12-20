@@ -6,6 +6,14 @@ if (!isset($_SESSION['username'])) {
     exit;
 }
 
+include 'csrf.php';
+
+$csrfToken = csrf_token();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_require();
+}
+
 // 2. Proses simpan perubahan profil
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $berhasil_update = true;
@@ -93,6 +101,7 @@ if ($result) {
     <main class="content"><div class="container">
         <h2 class="mb-4">Edit Profil SLB Roza</h2>
         <form method="POST">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
             <div class="mb-3">
                 <label class="form-label fw-bold">Sejarah</label>
                 <textarea name="sejarah" class="form-control" rows="4" required><?= htmlspecialchars_decode($profil['sejarah'] ?? '') ?></textarea>

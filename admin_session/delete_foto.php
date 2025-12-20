@@ -4,7 +4,10 @@ include 'koneksi.php';
 session_start();
 if (!isset($_SESSION['username'])) { header("Location: login.php"); exit; }
 
+include 'csrf.php';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  csrf_require();
   $id = intval($_POST['id']);
   // ambil nama file
   $stmt = mysqli_prepare($koneksi, "SELECT file_foto FROM photos WHERE id = ?");

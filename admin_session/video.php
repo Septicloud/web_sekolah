@@ -6,6 +6,9 @@ if (!isset($_SESSION['username'])) {
 }
 
 include 'koneksi.php';
+include 'csrf.php';
+
+$csrfToken = csrf_token();
 
 // AMBIL SEMUA VIDEO (pastikan tabel punya kolom file_foto & youtube_url)
 $stmt = mysqli_prepare($koneksi, "SELECT id, judul, deskripsi, youtube_url, created_at FROM galeri_video ORDER BY created_at DESC");
@@ -162,6 +165,7 @@ function json_attr_encode($arr) {
             <h3>➕ Tambah Item Baru</h3>
             <!-- Sesuaikan action ke backend Anda (upload_video.php / upload_foto.php) -->
             <form action="video-add.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <div>
                     <label>Judul *</label>
                     <input type="text" name="judul" class="form-control" required placeholder="Contoh: Kegiatan Belajar">
@@ -201,6 +205,7 @@ function json_attr_encode($arr) {
         <div class="modal">
             <h3>✏️ Edit Item</h3>
             <form action="video-update.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <input type="hidden" name="id" id="edit_id">
                 
                 <div>
@@ -301,6 +306,8 @@ function json_attr_encode($arr) {
         // ========================
         // Delete Video (SweetAlert2)
         // ========================
+        const csrfToken = <?= json_encode($csrfToken) ?>;
+
         function handleDeleteBtn(btn) {
             const id = btn.getAttribute("data-id");
             const title = btn.getAttribute("data-title") || "";
@@ -326,7 +333,13 @@ function json_attr_encode($arr) {
                     input.name = "id";
                     input.value = id;
 
+                    const csrfInput = document.createElement("input");
+                    csrfInput.type = "hidden";
+                    csrfInput.name = "csrf_token";
+                    csrfInput.value = csrfToken;
+
                     form.appendChild(input);
+                    form.appendChild(csrfInput);
                     document.body.appendChild(form);
 
                     form.submit();

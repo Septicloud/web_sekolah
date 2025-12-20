@@ -6,7 +6,9 @@ if (!isset($_SESSION['username'])) {
 }
 
 include 'koneksi.php';
+include 'csrf.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id'])) {
+    csrf_require();
     $id = mysqli_real_escape_string($koneksi, $_POST['id']);
     
     // Check if video exists

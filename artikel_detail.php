@@ -12,6 +12,51 @@ $request_url = urldecode($_GET['url']);
 // normalisasi: hapus ?m=1
 $request_url = preg_replace('/\?m=\d+$/', '', $request_url);
 
+// helper validasi URL untuk mencegah SSRF
+function is_private_ip(string $ip): bool {
+    if (!filter_var($ip, FILTER_VALIDATE_IP)) {
+        return true;
+    }
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+        return true;
+    }
+    return false;
+}
+
+function is_allowed_url(string $url): bool {
+    $allowed_hosts = [
+        'slbrozasoreang.blogspot.com',
+        'www.slbrozasoreang.blogspot.com'
+    ];
+
+    $parts = parse_url($url);
+    if (empty($parts['scheme']) || empty($parts['host'])) {
+        return false;
+    }
+
+    $scheme = strtolower($parts['scheme']);
+    if (!in_array($scheme, ['http', 'https'], true)) {
+        return false;
+    }
+
+    $host = strtolower($parts['host']);
+    if (!in_array($host, $allowed_hosts, true)) {
+        return false;
+    }
+
+    $resolved_ip = gethostbyname($host);
+    if ($resolved_ip === $host || is_private_ip($resolved_ip)) {
+        return false;
+    }
+
+    return true;
+}
+
+if (!is_allowed_url($request_url)) {
+    echo "URL artikel tidak valid.";
+    exit;
+}
+
 // helper fetch dengan cURL
 function fetch_url($url) {
     $ch = curl_init($url);

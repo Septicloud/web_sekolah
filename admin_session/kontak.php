@@ -8,6 +8,10 @@ if (!isset($_SESSION['username'])) {
     exit;
 }
 
+include 'csrf.php';
+
+$csrfToken = csrf_token();
+
 function formatWhatsAppNumber(string $number): string
 {
     $digits = preg_replace('/\D+/', '', $number);
@@ -251,6 +255,8 @@ mysqli_stmt_close($stmt);
         });
 
         // 🔥 Hapus Pesan dengan SweetAlert2
+        const csrfToken = <?= json_encode($csrfToken) ?>;
+
         function deletePesan(id, nama) {
             Swal.fire({
                 title: "Hapus Pesan?",
@@ -272,7 +278,13 @@ mysqli_stmt_close($stmt);
                     input.name = 'id';
                     input.value = id;
 
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = 'csrf_token';
+                    csrfInput.value = csrfToken;
+
                     form.appendChild(input);
+                    form.appendChild(csrfInput);
                     document.body.appendChild(form);
 
                     form.submit();

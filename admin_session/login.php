@@ -13,6 +13,7 @@ session_set_cookie_params([
 ]);
 
 session_start();
+include 'csrf.php';
 
 // Jika sudah login, lempar ke dashboard
 if (!empty($_SESSION['username'])) {
@@ -23,6 +24,7 @@ if (!empty($_SESSION['username'])) {
 $error_message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_require();
     $username = trim($_POST['username'] ?? '');
     $password = trim($_POST['password'] ?? '');
 
@@ -119,6 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST" action="">
+      <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
       <div class="field-row">
         <label for="username">Username</label>
         <input

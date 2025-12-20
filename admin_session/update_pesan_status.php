@@ -3,10 +3,15 @@
 <?php
 session_start();
 include 'koneksi.php';
+include 'csrf.php';
 
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_require();
 }
 
 function formatWhatsAppNumber(string $number): string
@@ -72,6 +77,8 @@ $pesan = mysqli_fetch_assoc($result);
 $waNumber = formatWhatsAppNumber($pesan['no_hp'] ?? '');
 $waMessage = urlencode("Halo {$pesan['nama']}, terima kasih sudah menghubungi kami.");
 $waLink = $waNumber ? "https://wa.me/{$waNumber}?text={$waMessage}" : '';
+
+$csrfToken = csrf_token();
 ?>
 
 <!DOCTYPE html>
@@ -217,6 +224,7 @@ $waLink = $waNumber ? "https://wa.me/{$waNumber}?text={$waMessage}" : '';
                 <div class="reply-section">
                     <h3>Kelola Pesan</h3>
                     <form method="POST" action="">
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
                         <div class="form-group">
                             <label for="status">Update Status</label>
                             <select name="status" id="status" class="form-select" required>

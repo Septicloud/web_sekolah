@@ -6,8 +6,10 @@ if (!isset($_SESSION['username'])) {
 }
 
 include 'koneksi.php';
+include 'csrf.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    csrf_require();
     $id = intval($_POST['id']);
     $nama_eskul = mysqli_real_escape_string($koneksi, $_POST['nama_eskul']);
     $deskripsi = mysqli_real_escape_string($koneksi, $_POST['deskripsi']);

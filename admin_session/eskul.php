@@ -8,6 +8,9 @@ if (!isset($_SESSION['username'])) {
 }
 
 include 'koneksi.php';
+include 'csrf.php';
+
+$csrfToken = csrf_token();
 
 // AMBIL SEMUA FOTO
 $stmt = mysqli_prepare($koneksi, "SELECT id, nama_eskul, deskripsi, file_foto, created_at FROM eskul ORDER BY created_at DESC");
@@ -122,6 +125,7 @@ mysqli_stmt_close($stmt);
         <div class="modal">
             <h3>➕ Tambah Foto Baru</h3>
             <form action="upload_eskul.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <div>
                     <label>Nama Ekstrakurikuler</label>
                     <input type="text" name="nama_eskul" class="form-control" required placeholder="Contoh: Kegiatan Belajar">
@@ -155,8 +159,8 @@ mysqli_stmt_close($stmt);
         <div class="modal">
             <h3>✏️ Edit Foto</h3>
             <form action="update_eskul.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <input type="hidden" name="id" id="edit_id">
-                
                 <div>
                     <label>Nama Foto *</label>
                     <input type="text" name="nama_eskul" id="edit_nama" class="form-control" required>
@@ -224,6 +228,8 @@ mysqli_stmt_close($stmt);
     }
 
     // 🔥 NEW DELETE WITH SWEETALERT
+    const csrfToken = <?= json_encode($csrfToken) ?>;
+
     function deletePhoto(id, nama) {
 
         Swal.fire({
@@ -248,7 +254,13 @@ mysqli_stmt_close($stmt);
                 input.name = 'id';
                 input.value = id;
 
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = 'csrf_token';
+                csrfInput.value = csrfToken;
+
                 form.appendChild(input);
+                form.appendChild(csrfInput);
                 document.body.appendChild(form);
 
                 form.submit();

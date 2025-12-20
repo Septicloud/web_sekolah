@@ -6,6 +6,9 @@ if (!isset($_SESSION['username'])) {
 }
 
 include 'koneksi.php';
+include 'csrf.php';
+
+$csrfToken = csrf_token();
 
 // AMBIL SEMUA DATA PENDIDIK
 $stmt = mysqli_prepare($koneksi, "SELECT id, nama, jabatan, deskripsi, foto, created_at FROM pendidik ORDER BY created_at DESC");
@@ -123,6 +126,7 @@ mysqli_stmt_close($stmt);
         <div class="modal">
             <h3>➕ Tambah Pendidik Baru</h3>
             <form action="upload_pendidik.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <div>
                     <label>Nama Lengkap *</label>
                     <input type="text" name="nama" class="form-control" required placeholder="Contoh: Budi Santoso, S.Pd">
@@ -161,6 +165,7 @@ mysqli_stmt_close($stmt);
         <div class="modal">
             <h3>✏️ Edit Data Pendidik</h3>
             <form action="update_pendidik.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <input type="hidden" name="id" id="edit_id">
                 
                 <div>
@@ -239,6 +244,7 @@ mysqli_stmt_close($stmt);
         }
 
         // 🔥 Delete Pendidik dengan SweetAlert2
+        const csrfToken = <?= json_encode($csrfToken) ?>;
         function deletePendidik(id, nama) {
             Swal.fire({
                 title: "Hapus Data Pendidik?",
@@ -260,7 +266,13 @@ mysqli_stmt_close($stmt);
                     input.name = 'id';
                     input.value = id;
 
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = 'csrf_token';
+                    csrfInput.value = csrfToken;
+
                     form.appendChild(input);
+                    form.appendChild(csrfInput);
                     document.body.appendChild(form);
 
                     form.submit();
