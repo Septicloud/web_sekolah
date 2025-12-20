@@ -21,25 +21,38 @@ $total = mysqli_num_rows($result);
   <?php include 'partials/header.php'; ?>
 
   <div class="container my-5">
-    <?php while ($row = mysqli_fetch_assoc($result)): ?>
+    <div class="pendidik-header text-center mb-4">
+      <h2 class="pendidik-title">Struktur Organigram SLB BC Roudhotul Zannah</h2>
+      <p class="text-muted mb-0">Struktur organisasi sekolah</p>
+    </div>
 
-      <!-- FOTO ORGANIGRAM -->
-      <div class="card shadow-sm mb-5">
-        <h4 class="card-title text-center mb-5">Struktur Organigram SLB BC Roudhotul Zannah</h4>
-          <img src="uploads/pendidik/<?= $row['foto'] ?>"
-               class="card-img-top w-100"
-               style="max-height: 900px; object-fit: contain;"
-               alt="Struktur Organigram">
+    <?php if ($total > 0): ?>
+      <div class="pendidik-grid">
+        <?php while ($row = mysqli_fetch_assoc($result)): ?>
+          <!-- FOTO ORGANIGRAM -->
+          <div class="pendidik-card">
+            <div class="pendidik-image-wrapper">
+              <img src="uploads/pendidik/<?= $row['foto'] ?>"
+                   class="pendidik-organigram"
+                   alt="Struktur Organigram">
+            </div>
 
-          <div class="card-body text-center">
-              <p class="text-muted">Struktur organisasi sekolah</p>
-              <p><b>Total Pendidik: <?= $total ?></b></p>
+            <div class="pendidik-card-body text-center">
+              <p class="mb-0"><b>Total Pendidik: <?= $total ?></b></p>
+            </div>
           </div>
-          <?php endwhile; ?>
+          <!-- END ORGANIGRAM -->
+        <?php endwhile; ?>
       </div>
-      <!-- END ORGANIGRAM -->
 
+    <?php else: ?>
+      <div class="pendidik-empty text-center">
+        <i class="bi bi-people-fill"></i>
+        <p class="text-muted mb-0">Belum ada data pendidik.</p>
+      </div>
+    <?php endif; ?>
   </div>
+
 
   <?php include 'partials/footer.php'; ?>
 

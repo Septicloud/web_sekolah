@@ -45,6 +45,92 @@ body.admin-layout {
   min-height: 100vh;
 }
 
+/* === PENDIDIK PAGE === */
+.pendidik-header {
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+}
+
+.pendidik-title {
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.pendidik-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.pendidik-grid .pendidik-card {
+  max-width: none;
+}
+
+.pendidik-card {
+  background: var(--white);
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  transition: var(--transition);
+}
+
+.pendidik-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pendidik-image-wrapper {
+  position: relative;
+  padding-top: 70%;
+  overflow: hidden;
+}
+
+.pendidik-organigram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  transition: transform 0.5s ease;
+}
+
+.pendidik-card:hover .pendidik-organigram {
+  transform: scale(1.05);
+}
+
+.pendidik-card-body {
+  padding: 16px 20px 20px;
+}
+
+.pendidik-empty {
+  padding: 3rem 1rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.pendidik-empty i {
+  font-size: 3rem;
+  color: var(--border-color);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 1100px){
+  .pendidik-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+
 /* === NAVBAR (USER INTERFACE) === */
 .navbar {
   background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
