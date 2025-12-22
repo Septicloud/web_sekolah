@@ -77,26 +77,13 @@ if ($result) {
     <title>Edit Profil SLB Roza</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* ... (CSS Anda dipertahankan, tidak perlu diubah) ... */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: "Poppins", "Segoe UI", Roboto, sans-serif; background-color: #f8f9fa; color: #333; line-height: 1.7; }
-        .container { max-width: 900px; margin: 60px auto; background: #fff; padding: 40px 50px; border-radius: 12px; box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08); }
-        h2 { font-weight: 700; color: #0d6efd; margin-bottom: 10px; position: relative; }
-        h2::after { content: ""; display: block; width: 60px; height: 3px; background: #0d6efd; margin-top: 6px; border-radius: 2px; }
-        p { font-size: 1rem; margin-bottom: 25px; text-align: justify; }
-        @media (max-width: 768px) {
-            .container { padding: 25px 20px; margin: 30px 10px; }
-            h2 { font-size: 1.4rem; }
-            p { font-size: 0.95rem; }
-        }
-    </style>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
-<body>
+
+<body class="admin-page admin-edit-profil">
 <?php include 'sidebar.php'; ?>
     <main class="content"><div class="container">
         <h2 class="mb-4">Edit Profil SLB Roza</h2>
@@ -121,4 +108,5 @@ if ($result) {
         </form>
     </div></main>
 </body>
+
 </html>

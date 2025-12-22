@@ -45,27 +45,6 @@ if (mysqli_num_rows($result) == 0) {
 
 $pesan = mysqli_fetch_assoc($result);
 
-// Handle form submission (update status & reply)
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $status = mysqli_real_escape_string($koneksi, $_POST['status']);
-    
-    if (in_array($status, ['baru', 'dibaca', 'dibalas'])) {
-        $update_date = $status == 'dibaca' ? ", tanggal_dibaca=NOW()" : "";
-        
-        $sql = "UPDATE kontak SET 
-                status='$status' 
-                $update_date 
-                WHERE id='$id'";
-        
-        if (mysqli_query($koneksi, $sql)) {
-            $success = "Status pesan berhasil diperbarui!";
-            
-        } else {
-            $error = "Gagal memperbarui status.";
-        }
-    }
-}
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     // Mark as read when opening detail page
     mysqli_query($koneksi, "UPDATE kontak SET status='dibaca', tanggal_dibaca=NOW() WHERE id='$id' AND status='baru'");
@@ -90,33 +69,10 @@ $csrfToken = csrf_token();
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
-    <style>
-        .message-contact {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.35rem;
-            color: var(--gray);
-        }
-        .message-actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-top: 0.75rem;
-        }
-        .btn-whatsapp {
-            background: #25d366;
-            color: #fff;
-            border: none;
-        }
-        .btn-whatsapp:hover {
-            background: #1ebe5d;
-            color: #fff;
-        }
-    </style>
+
 </head>
 
-<body>
+<body class="admin-page admin-pesan-page">
     <!-- Sidebar -->
   <?php include 'sidebar.php'; ?>
 
@@ -218,34 +174,6 @@ $csrfToken = csrf_token();
                             </span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Reply Form -->
-                <div class="reply-section">
-                    <h3>Kelola Pesan</h3>
-                    <form method="POST" action="">
-                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
-                        <div class="form-group">
-                            <label for="status">Update Status</label>
-                            <select name="status" id="status" class="form-select" required>
-                                <option value="baru" <?php echo $pesan['status'] == 'baru' ? 'selected' : ''; ?>>Baru</option>
-                                <option value="dibaca" <?php echo $pesan['status'] == 'dibaca' ? 'selected' : ''; ?>>Dibaca</option>
-                                <option value="dibalas" <?php echo $pesan['status'] == 'dibalas' ? 'selected' : ''; ?>>Dibalas</option>
-                            </select>
-                        </div>
-
-                        <div class="form-actions">
-                            <a href="kontak.php" class="btn btn-back">
-                                <i class="fas fa-arrow-left"></i> Kembali
-                            </a>
-                            <button type="button" onclick="window.print()" class="btn btn-info">
-                                <i class="fas fa-print"></i> Cetak
-                            </button>
-                            <button type="submit" class="btn btn-primary" style="flex: 1;">
-                                <i class="fas fa-save"></i> Simpan Perubahan
-                            </button>
-                        </div>
-                    </form>
                 </div>
             </div>
         </div>

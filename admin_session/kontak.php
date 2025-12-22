@@ -37,70 +37,13 @@ mysqli_stmt_close($stmt);
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Dashboard - Pesan Masuk</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
-    <style>
-        
-        .status-badge {
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.85em;
-            font-weight: 600;
-        }
-        .status-baru {
-            background-color: #ffebee;
-            color: #d32f2f;
-        }
-        .status-dibalas {
-            background-color: #e8f5e9;
-            color: #388e3c;
-        }
-        .table-wrapper {
-            overflow-x: auto;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-        th, td {
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            text-align: left;
-            white-space: nowrap; 
-        }
-        th {
-            background-color: #f4f4f4;
-        }
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: 0.875rem;
-            margin-right: 5px;
-        }
-        
-        .modal-detail-grid {
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 5px 10px;
-        }
-        .modal-detail-grid strong {
-            text-align: right;
-        }
-        #modalPesanIsi {
-            background: #f9f9f9; 
-            padding: 10px; 
-            border-left: 3px solid #ccc; 
-            margin-top: 5px; 
-            white-space: pre-wrap; 
-            word-wrap: break-word; 
-        }
-    </style>
+
 </head>
-<body>
+
+<body class="admin-page admin-kontak-page">
 <?php include 'sidebar.php'; ?>
 
     <main class="content">
@@ -179,10 +122,6 @@ mysqli_stmt_close($stmt);
                                             <span class="btn btn-sm btn-secondary" style="pointer-events: none; opacity: 0.7;">
                                                 Balas WA
                                             </span>
-                                        <?php endif; ?>
-                                        
-                                        <?php if ($pesan['status'] == 'baru'): ?>
-                                            <a href="update_pesan_status.php?id=<?= $pesan['id'] ?>" class="btn btn-sm btn-primary">Tandai Selesai</a>
                                         <?php endif; ?>
 
                                         <button
@@ -293,4 +232,5 @@ mysqli_stmt_close($stmt);
         }
     </script>
 </body>
+
 </html>

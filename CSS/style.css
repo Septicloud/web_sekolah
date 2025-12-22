@@ -1280,3 +1280,268 @@ table tbody tr:last-child td {
 .items-center { align-items: center; }
 .justify-center { justify-content: center; }
 .justify-between { justify-content: space-between; }
+
+/* === ADMIN SESSION STYLES === */
+.admin-page .alert {
+  padding: 14px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-page .alert-success {
+  background: #d1e7dd;
+  color: #0f5132;
+  border-left: 4px solid #198754;
+}
+
+.admin-page .alert-danger {
+  background: #f8d7da;
+  color: #842029;
+  border-left: 4px solid #dc3545;
+}
+
+.admin-page .photo-card {
+  position: relative;
+}
+
+.admin-page .photo-card h5 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.admin-page .photo-card img {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.admin-page .photo-card:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .admin-page .photo-card img {
+    height: 180px;
+  }
+  .admin-pendidik-page .photo-card img {
+    height: 200px !important;
+  }
+  .admin-video-page .video-card img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-page .photo-card img {
+    height: 150px;
+  }
+  .admin-pendidik-page .photo-card img {
+    height: 180px !important;
+  }
+  .admin-video-page .video-card img {
+    height: 150px;
+  }
+}
+
+.admin-video-page .video-card {
+  position: relative;
+}
+
+.admin-video-page .video-card img {
+  cursor: pointer;
+  transition: transform 0.3s;
+  border-radius: 8px;
+}
+
+.admin-video-page .video-card:hover img {
+  transform: scale(1.03);
+}
+
+.admin-kontak-page .status-badge {
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.admin-kontak-page .status-baru {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.admin-kontak-page .status-dibalas {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.admin-kontak-page .table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-kontak-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.admin-kontak-page th,
+.admin-kontak-page td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-kontak-page th {
+  background-color: #f4f4f4;
+}
+
+.admin-kontak-page tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.admin-kontak-page .btn-sm {
+  padding: 5px 10px;
+  font-size: 0.875rem;
+  margin-right: 5px;
+}
+
+.admin-kontak-page .modal-detail-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 5px 10px;
+}
+
+.admin-kontak-page .modal-detail-grid strong {
+  text-align: right;
+}
+
+.admin-kontak-page #modalPesanIsi {
+  background: #f9f9f9;
+  padding: 10px;
+  border-left: 3px solid #ccc;
+  margin-top: 5px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.admin-pesan-page .message-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  color: var(--gray);
+}
+
+.admin-pesan-page .message-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.admin-pesan-page .btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  border: none;
+}
+
+.admin-pesan-page .btn-whatsapp:hover {
+  background: #1ebe5d;
+  color: #fff;
+}
+
+.login-page .password-group {
+  position: relative;
+  width: 100%;
+}
+
+.login-page .alert-box {
+  background-color: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-page .fade-in {
+  animation: fadeIn 300ms ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-edit-profil * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-edit-profil {
+  font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.7;
+}
+
+.admin-edit-profil .container {
+  max-width: 900px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.admin-edit-profil h2 {
+  font-weight: 700;
+  color: #0d6efd;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.admin-edit-profil h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #0d6efd;
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+.admin-edit-profil p {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+@media (max-width: 768px) {
+  .admin-edit-profil .container {
+    padding: 25px 20px;
+    margin: 30px 10px;
+  }
+  .admin-edit-profil h2 {
+    font-size: 1.4rem;
+  }
+  .admin-edit-profil p {
+    font-size: 0.95rem;
+  }
+}

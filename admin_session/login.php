@@ -1,10 +1,6 @@
 <?php
 require_once 'koneksi.php';
 
-/**
- * Pastikan cookie session berlaku untuk seluruh project /cssRapi/
- * Ini sering jadi penyebab utama: login sukses tapi index.php tetap dianggap belum login.
- */
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/cssRapi/',   // SESUAI URL kamu
@@ -98,14 +94,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../CSS/login.css">
 
-  <style>
-    .password-group { position: relative; width: 100%; }
-    .alert-box { background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
-    .fade-in { animation: fadeIn 300ms ease-in; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
 </head>
-<body class="login-page">
+
+<body class="login-page admin-page">
 
   <div class="login-container container">
     <div class="brand">

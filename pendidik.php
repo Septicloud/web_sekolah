@@ -24,6 +24,9 @@ $total = mysqli_num_rows($result);
     <div class="pendidik-header text-center mb-4">
       <h2 class="pendidik-title">Struktur Organigram SLB BC Roudhotul Zannah</h2>
       <p class="text-muted mb-0">Struktur organisasi sekolah</p>
+      <?php if ($total > 0): ?>
+        <p class="text-muted mb-0">Total Pendidik: <?= $total?></p>
+      <?php endif;?>
     </div>
 
     <?php if ($total > 0): ?>
@@ -38,7 +41,8 @@ $total = mysqli_num_rows($result);
             </div>
 
             <div class="pendidik-card-body text-center">
-              <p class="mb-0"><b>Total Pendidik: <?= $total ?></b></p>
+              <p class="mb-0"><strong><?= htmlspecialchars($row['nama']) ?></strong></p>
+              <p class="mb-0"><strong><?= htmlspecialchars($row['jabatan']) ?></strong></p>
             </div>
           </div>
           <!-- END ORGANIGRAM -->

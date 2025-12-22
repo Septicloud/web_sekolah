@@ -27,14 +27,14 @@ function getYouTubeThumbnail($url) {
     foreach ($patterns as $p) {
         if (preg_match($p, $url, $m)) return "https://img.youtube.com/vi/{$m[1]}/maxresdefault.jpg";
     }
-    // fallback to default thumbnail size if we can't get maxres
+  
     return '';
 }
 
-// helper to safely encode video array for data-* attribute
 function json_attr_encode($arr) {
     return htmlspecialchars(json_encode($arr, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8');
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -42,11 +42,12 @@ function json_attr_encode($arr) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Galeri Video</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
-<body>
+
+<body class="admin-page admin-video-page">
 <?php include 'sidebar.php'; ?>
 
     <!-- CONTENT -->
@@ -368,54 +369,6 @@ function json_attr_encode($arr) {
         }, 3000);
     </script>
 
-
-    <style>
-        /* Alert Style */
-        .alert {
-            padding: 14px 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .alert-success {
-            background: #d1e7dd;
-            color: #0f5132;
-            border-left: 4px solid #198754;
-        }
-        .alert-danger {
-            background: #f8d7da;
-            color: #842029;
-            border-left: 4px solid #dc3545;
-        }
-        
-        /* video Card Improvements */
-        .video-card {
-            position: relative;
-        }
-        .video-card img {
-            cursor: pointer;
-            transition: transform 0.3s;
-            border-radius: 8px;
-        }
-        .video-card:hover img {
-            transform: scale(1.03);
-        }
-        
-        /* Responsive images */
-        @media (max-width: 768px) {
-            .video-card img {
-                height: 180px;
-            }
-        }
-        
-        @media (max-width: 600px) {
-            .video-card img {
-                height: 150px;
-            }
-        }
     </style>
 </body>
 </html>

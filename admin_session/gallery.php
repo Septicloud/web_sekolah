@@ -27,7 +27,8 @@ mysqli_stmt_close($stmt);
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
-<body>
+
+<body class="admin-page admin-gallery-page">
 <?php include 'sidebar.php'; ?>
 
     <!-- CONTENT -->
@@ -278,53 +279,7 @@ mysqli_stmt_close($stmt);
 
     </script>
 
-
-    <style>
-        /* Alert Style */
-        .alert {
-            padding: 14px 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .alert-success {
-            background: #d1e7dd;
-            color: #0f5132;
-            border-left: 4px solid #198754;
-        }
-        .alert-danger {
-            background: #f8d7da;
-            color: #842029;
-            border-left: 4px solid #dc3545;
-        }
-        
-        /* Photo Card Improvements */
-        .photo-card {
-            position: relative;
-        }
-        .photo-card img {
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        .photo-card:hover img {
-            transform: scale(1.05);
-        }
-        
-        /* Responsive images */
-        @media (max-width: 768px) {
-            .photo-card img {
-                height: 180px;
-            }
-        }
-        
-        @media (max-width: 600px) {
-            .photo-card img {
-                height: 150px;
-            }
-        }
     </style>
 </body>
+
 </html>
