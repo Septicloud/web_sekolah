@@ -917,6 +917,7 @@ table tbody tr:last-child td {
   .content {
     margin-left: 0;
     padding: 16px;
+    width: 100%;
   }
 
   .sidebar {

@@ -146,10 +146,22 @@ mysqli_stmt_close($stmt);
             <h3 id="modalTitle">Detail Pesan</h3>
             
             <div class="modal-detail-grid">
-                <strong>Nama:</strong> <span id="modalNama"></span>
-                <strong>Nomor HP:</strong> <span id="modalNoHp"></span>
-                <strong>Dikirim:</strong> <span id="modalWaktu"></span>
-                <strong>IP Address:</strong> <span id="modalIp"></span>
+                <div class="modal-detail-row">
+                    <strong>Nama:</strong>
+                    <span id="modalNama"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <strong>Nomor HP:</strong>
+                    <span id="modalNoHp"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <strong>Dikirim:</strong>
+                    <span id="modalWaktu"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <strong>IP Address:</strong>
+                    <span id="modalIp"></span>
+                </div>
             </div>
             
             <div style="margin-top:10px">
