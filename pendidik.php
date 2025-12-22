@@ -42,7 +42,7 @@ $total = mysqli_num_rows($result);
 
             <div class="pendidik-card-body text-center">
               <p class="mb-0"><strong><?= htmlspecialchars($row['nama']) ?></strong></p>
-              <p class="mb-0"><strong><?= htmlspecialchars($row['jabatan']) ?></strong></p>
+              <p class="mb-0" style="display: inline-block; background: #e3f2fd; color: #1976d2; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-bottom: 8px;"><strong><?= htmlspecialchars($row['jabatan']) ?></strong></p>
             </div>
           </div>
           <!-- END ORGANIGRAM -->
@@ -56,7 +56,6 @@ $total = mysqli_num_rows($result);
       </div>
     <?php endif; ?>
   </div>
-
 
   <?php include 'partials/footer.php'; ?>
 
